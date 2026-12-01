@@ -7,6 +7,8 @@ authors:
 type: software
 version: "0.1"
 date-released: "2026-12-02"
+doi: "10.5281/zenodo.24726107"
+license-url: "https://zenodo.org/records/24726107/files/RIGHTS.txt"
 repository-code: "https://github.com/WKJye/broom-tree-extrema"
 preferred-citation:
   type: unpublished
@@ -17,5 +19,8 @@ preferred-citation:
   year: 2026
   version: "0.1"
   date-released: "2026-12-02"
-  url: "https://github.com/WKJye/broom-tree-extrema/blob/main/manuscript/manuscript.pdf"
+  doi: "10.5281/zenodo.24726107"
+  url: "https://zenodo.org/records/24726107"
+  publisher:
+    name: "Zenodo"
   notes: "Preprint — Version 0.1"

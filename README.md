@@ -2,7 +2,9 @@
 
 **KJye Wang · Preprint — Version 0.1 · December 2, 2026**
 
-[Read the paper (PDF)](manuscript/manuscript.pdf) · [Theorem map](verification/theorem_mapping.md) · [Verification report](verification/verification_report.md) · [Source and literature history](verification/provenance.md)
+[![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24726107.svg)](https://doi.org/10.5281/zenodo.24726107)
+
+[Zenodo archive](https://zenodo.org/records/24726107) · [Read the paper (PDF)](manuscript/manuscript.pdf) · [Theorem map](verification/theorem_mapping.md) · [Verification report](verification/verification_report.md) · [Source and literature history](verification/provenance.md)
 
 ## Abstract
 
@@ -75,6 +77,18 @@ The pinned toolchain is Lean 4.19.0. The script obtains the locked public depend
 
 ## Citation and status
 
-KJye Wang. *Global Broom Minimizers and Phase Transitions of a Weighted Tree Balance Index*. Preprint, version 0.1, 2026. When citing a computation, include the Git commit used. [Machine-readable citation](CITATION.cff)
+Wang, KJye. (2026). *Global Broom Minimizers and Phase Transitions of a Weighted Tree Balance Index* (Version 0.1) [Preprint]. Zenodo. [10.5281/zenodo.24726107](https://doi.org/10.5281/zenodo.24726107)
+
+For a computation, also identify the revision used. [Archived source commit](https://github.com/WKJye/broom-tree-extrema/commit/3b251d8550a7cfd1e800dcc65e9a558d5d52a62d) · [GitHub release v0.1.0](https://github.com/WKJye/broom-tree-extrema/releases/tag/v0.1.0) · [Machine-readable citation](CITATION.cff)
 
 AI assistance contributed to proof exploration, Lean and Python development, manuscript preparation and verification. Independent human mathematical review has not been recorded for this edition.
+
+### Maintaining and citing versions
+
+The GitHub repository is the working copy of the manuscript, proofs and programs. Zenodo preserves each stable preprint and its supporting files. Cite the version DOI for results from a particular edition. For the work across editions, use the [concept DOI 10.5281/zenodo.24726106](https://doi.org/10.5281/zenodo.24726106).
+
+For a substantive update, identify the public Git commit, verify its files and use **New version** on the existing Zenodo record. Link the new version DOI from the matching GitHub release and record its source commit and checksums. Routine citation or metadata corrections can be made in the existing record. Keep the direct preprint deposit as the single Zenodo version series for this work. [Zenodo versioning guide](https://help.zenodo.org/docs/deposit/manage-versions/)
+
+### Licenses
+
+The author’s paper, figures, tables, numerical certificates and research documentation are available under CC BY 4.0. MIT covers the author’s Lean and Python code and build scripts. Third-party materials retain their original terms. [Rights notice](LICENSE)

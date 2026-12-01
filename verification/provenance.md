@@ -24,4 +24,21 @@ The update used combinations of the author names, “broom”, “tree balance i
 
 ## Authorship, AI assistance and release status
 
-The authorized public byline is **KJye Wang**. AI tools assisted the research workflow in proof exploration, formalization and program development. AI also prepared the English draft and graphics, checked inclusion of hypotheses and the correspondence to Lean statements, and ran the release reproduction and literature checks. This describes assistance across the workflow; the repository does not assign individual historical proof steps to particular participants. Independent human specialist review has not been recorded. The publication is **Preprint — Version 0.1**, released on GitHub. No separate reuse license is attached to this version.
+The authorized public byline is **KJye Wang**. AI tools assisted the research workflow in proof exploration, formalization and program development. AI also prepared the English draft and graphics, checked inclusion of hypotheses and the correspondence to Lean statements, and ran the release reproduction and literature checks. This describes assistance across the workflow; the repository does not assign individual historical proof steps to particular participants. Independent human specialist review has not been recorded. The first public commit distributed **Preprint — Version 0.1** on GitHub. Its source tree records the rights information available at first publication. The author subsequently granted the licenses in the Zenodo deposit described below.
+
+## Zenodo archive and dates
+
+The first public GitHub commit was `3b251d8550a7cfd1e800dcc65e9a558d5d52a62d`, recorded on 2026-12-01 at 17:10:35 UTC. GitHub reported repository creation at 17:10:54 UTC and the initial push at 17:11:04 UTC. The latter was December 2 at 02:11:04 JST. Zenodo uses **2026-12-02** as the preprint’s original publication date, consistent with its title page and citation file. [First public commit](https://github.com/WKJye/broom-tree-extrema/commit/3b251d8550a7cfd1e800dcc65e9a558d5d52a62d)
+
+The production Zenodo archive was published on December 2, 2026 (JST), as a preprint. Its version DOI is `10.5281/zenodo.24726107`. The concept DOI `10.5281/zenodo.24726106` covers the series. [Zenodo record](https://zenodo.org/records/24726107) · [Version DOI](https://doi.org/10.5281/zenodo.24726107) · [Concept DOI](https://doi.org/10.5281/zenodo.24726106)
+
+The ZIP contains the 157 original tracked files, including the citation and provenance documents distributed in that commit. The standalone PDF matches the original Git blob. The separately deposited rights notice applies CC BY 4.0 to the author’s paper and research documents and MIT to the author’s Lean and Python code and build scripts. Third-party materials retain their own terms. The repository license file reproduces that notice byte for byte. [Rights notice](../LICENSE)
+
+All four files were downloaded anonymously from the published record and matched their local SHA-256 digests. The manifest lists the PDF, ZIP and rights notice. Its own digest is included here.
+
+| Zenodo file | Bytes | SHA-256 |
+|---|---:|---|
+| [P01-v0.1.pdf](https://zenodo.org/api/records/24726107/files/P01-v0.1.pdf/content) | 362,009 | `22b21ecac0285f5fccf63dd9cd5a5951d1e8eece94c83ca83832eeb536e38be4` |
+| [broom-tree-extrema-v0.1.zip](https://zenodo.org/api/records/24726107/files/broom-tree-extrema-v0.1.zip/content) | 1,021,639 | `c1c4c8ac3d865288ca757121ea1a59c88c74601924487ad3e4d7bd64b6d7a434` |
+| [RIGHTS.txt](https://zenodo.org/api/records/24726107/files/RIGHTS.txt/content) | 2,532 | `1c4cdb878d0f171d412446cf1ae32f04f3f21755542c785d2526d871b278751a` |
+| [SHA256SUMS.txt](https://zenodo.org/api/records/24726107/files/SHA256SUMS.txt/content) | 250 | `d14168caaf94eb2960e332e4f182b0c1f19eca35e0115c0bbc56a997e823f977` |
