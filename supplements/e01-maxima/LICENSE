@@ -1,0 +1,40 @@
+Maximizers and exact search for a weighted tree balance index
+Supplement E01, version 1.0.0
+Copyright (c) 2026 KJye Wang
+
+KJye Wang's original paper, LaTeX manuscript, tables, numerical certificates,
+and research documentation in this supplement are licensed under Creative
+Commons Attribution 4.0 International. Credit the author and work, link
+https://creativecommons.org/licenses/by/4.0/ and indicate any changes.
+
+KJye Wang's original Python, Lean and shell code in this supplement is
+licensed under the following MIT License.
+
+MIT License
+
+Copyright (c) 2026 KJye Wang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party material
+
+Third-party materials remain subject to their original rights and licenses.
+These include fonts embedded in the PDFs and external software dependencies
+identified in the project's build configuration. Preserve applicable upstream
+notices when redistributing those materials.

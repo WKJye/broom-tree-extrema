@@ -1,0 +1,208 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=6.2in,textheight=9.05in,centering]{geometry}
+\usepackage{amssymb,hyperref}
+\hypersetup{hidelinks,pdfauthor={KJye Wang},pdftitle={Maximizers and exact search for a weighted tree balance index}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\opt}{\mathop{\rm opt}}
+\raggedbottom
+\newcommand{\CC}{\mathcal C}
+\title{Maximizers and exact search for a weighted tree balance index}
+\makeatletter
+\let\eoisetauthors\@setauthors
+\renewcommand{\@setauthors}{\begingroup\let\MakeUppercase\@firstofone\eoisetauthors\endgroup}
+\makeatother
+\author{KJye Wang}
+\date{Supplement E01, version 1.0.0 \quad December 2, 2026}
+\begin{document}
+\begin{abstract}
+For rooted trees with prescribed positive leaf weights, we characterize every tree attaining the maximum possible balance score of one by successive equal-mass merges. For rational input a lightest-first decision procedure returns a witness within $2^{n-1}$ search nodes. If the binary entropy of the normalized weights is at most $1-\ln 2/\ln 3$, all unrestricted maximizers are exactly the binary trees of minimum weighted path length. For general weights we give subset algorithms with explicit arithmetic models, a rational enclosure and uniqueness certificate, and an exact tie comparison for arities that are powers of a common base.
+\end{abstract}
+\maketitle
+\section{Trees, weights and scores}
+Let $V=\{1,\ldots,n\}$, $n\ge2$. A tree is rooted and unordered, has these labelled leaves, zero weight at its internal vertices and no vertices of outdegree one. A leaf $i$ has weight $w_i>0$. Write $m_v$ for the sum of the weights below $v$, $S=\sum_i w_i$, $d_v$ for the number of children of an internal vertex and $h(x)=x\ln x$. In this setting the balance index of Lemant et al.~\cite{lemant} is $J^1(T)=A(T)/B(T)$, where
+\begin{equation}\label{eq:score}
+ A(T)=\sum_{v\ {\rm internal}}\frac{h(m_v)-\sum_{u\ {\rm child\ of}\ v}h(m_u)}{\ln d_v},
+ \qquad B(T)=\sum_{v\ {\rm internal}}m_v.
+\end{equation}
+Counting each leaf once at each ancestor gives $B=\sum_i w_i\,\mathrm{depth}_T(i)$, with root depth zero. Both sums scale linearly with the weights. Each tree has at most $n-1$ internal vertices, so the maximum and minimum scores over all shapes and placements exist.
+
+The local equality condition for the original index is given by Lemant et al.~\cite{lemant}. Schubr proved the equal-weight broom minimization theorem~\cite{schubr}. The parent paper~\cite{p01} characterizes all global minimizers at prescribed positive weights as sorted brooms. Here we give the complementary maximization results and optimization procedures from the same research snapshot. The binary Huffman result is already Proposition~2 of Manojlovi\'c et al.~\cite{manoj}. Our entropy condition allows arbitrary branching in the candidate class. The unit-score question concerns prescribed leaf weights. Related numerical optimization and complexity results for internal masses and constrained topologies appear in the companion report~\cite{p02}.
+
+\section{Perfect scores and their recognition}
+\begin{theorem}\label{th:perfect}
+A tree has $J^1=1$ if and only if every internal vertex has children of equal mass. Starting with the labelled leaves, all trees with this score are obtained by repeatedly merging any $k\ge2$ current blocks of equal mass into a parent until a single block remains. The maximum is one exactly when at least one such sequence exists.
+\end{theorem}
+\begin{proof}
+At $v$, let $p_u=m_u/m_v$. The local numerator in \eqref{eq:score} is $m_v(-\sum p_u\ln p_u)/\ln d_v$. The entropy is positive and at most $\ln d_v$, with equality exactly at the uniform vector by strict concavity of $\ln$ applied to $\sum p_u\ln(1/p_u)$. Thus $J^1$ is a weighted mean of numbers in $(0,1]$ with strictly positive weights $m_v/B$. Equality holds precisely at simultaneous uniformity. A bottom-up traversal of any such tree combines equal masses at every step. Conversely each permitted merge creates a vertex with exactly this equality. Commuting independent steps may describe the same tree.
+\end{proof}
+
+In a tree of score one, every root-to-leaf path gives the identity
+\begin{equation}\label{eq:product}
+ q_i=S/w_i=\prod_{v\ {\rm ancestor\ of}\ i}d_v .
+\end{equation}
+Indeed the mass at a child is the parent mass divided by its arity. The same multiplication of arities occurs in the splitting trees of natural exact covering systems~\cite{goulden}.
+
+\begin{theorem}\label{th:search}
+For positive rational weights of total input bit length $L$, feasibility in Theorem~\ref{th:perfect} and one witnessing tree can be found in $2^{n-1}\mathrm{poly}(n,L)$ bit operations.
+\end{theorem}
+\begin{proof}
+Reject if any $q_i$ in \eqref{eq:product} is nonintegral. Write every current block mass as $S/q$. At a state with more than one block, let $q$ be the largest code, with multiplicity $a$. For each divisor $k$ of $q$ with $2\le k\le a$, try replacing $k$ copies of $q$ by one copy of $q/k$. Record the $k$ children. At a singleton accept, since conservation of mass forces its code to be one. Reject a state when all choices fail.
+
+To see completeness, view the current blocks as the leaves of a feasible tree. A lightest block is a leaf whose siblings have the same mass. Every internal subtree contains at least two positive blocks, each of mass at least that of the chosen leaf. Its siblings must therefore be leaves. Their parent has some arity $k$ as above, since its code is an integer path product. All blocks with that mass can be permuted at the current leaf positions. One fixed choice of their identities for each $k$ suffices to recover a witness. Contracting and applying induction gives completeness. Expanding stored children proves soundness.
+
+A search path is determined by its successive decreases $k-1$ in block count. The decreases form an ordered composition of an integer at most $n-1$. There are $2^{j-1}$ compositions of $j\ge1$, hence at most $1+\sum_{j=1}^{n-1}2^{j-1}=2^{n-1}$ search nodes. Clearing denominators and forming the initial codes uses polynomially many bits, and codes decrease under merges. Counting, sorting, divisibility tests for $k\le n$, and recording the witness cost $\mathrm{poly}(n,L)$ per node.
+\end{proof}
+
+For $(1,1,1,3)$ the maximum is one. The leaf of weight three carries half the total mass, so its path product is two and it is a child of the binary root. The other three leaves must split into three equal children at their parent. Thus there is one unlabelled weighted maximizer, with both a binary and a ternary vertex.
+
+The example $(1,1,2,2)$ excludes every broom from the maximizing set. A ternary root joining the two leaves of weight two and a cherry of two unit leaves attains one. The four-leaf star fails the equal-child condition, and a broom with a binary handle would require a leaf of weight three at the root.
+
+\section{Entropy, binary refinement and extremal order}
+Set $p_i=w_i/S$ and $H_2(p)=-\sum_i p_i\log_2 p_i$. For binary trees the numerator in \eqref{eq:score} telescopes to $S H_2(p)$. For every tree $A\le S H_2(p)$, since each local unnormalized entropy is positive and $\ln d_v\ge\ln2$. Since $B\ge S$, we have $J^1\le H_2(p)$.
+
+\begin{theorem}\label{th:huff}
+If a maximizing tree contains an outdegree $d\ge3$, its score exceeds $1-\ln2/\ln d$. In particular, if
+\[
+  H_2(p)\le 1-\frac{\ln2}{\ln3},
+\]
+the complete set of maximizing trees consists of all full binary trees minimizing weighted leaf depth. Every binary Huffman run, allowing arbitrary choices among equal minima, gives a maximizer in $O(n\log n)$ comparisons and additions.
+\end{theorem}
+\begin{proof}
+At a vertex of mass $m$ with $d\ge3$ children, let $H$ be their binary entropy. Replace that fork by a binary prefix tree on the $d$ child subtrees, leaving their interiors intact. A code exists with lengths $\lceil-\log_2 p_j'\rceil$ for the child proportions $p_j'$: these lengths have Kraft sum at most one. For completeness, sort the lengths from shortest to longest and assign successive dyadic intervals of the specified sizes starting at zero. The left endpoint is a multiple of the next interval's size, so each interval is a prefix and the intervals are disjoint. Contract unary vertices. The resulting mean length $\ell$ satisfies $1<\ell<H+1$, since there are at least three positive symbols and each rounded length is strictly less than $1-\log_2 p_j'$.
+
+Telescoping inside the replacement gives
+\[
+ \Delta A=mH(1-\ln2/\ln d),\qquad \Delta B=m(\ell-1)>0 .
+\]
+Both ancestor masses and the interiors of the child subtrees remain fixed. Thus $\Delta A/\Delta B>1-\ln2/\ln d$. When the old score is at most this cutoff, the new score is strictly greater, which excludes the degree from any such maximizer. The bound $J^1\le H_2(p)$ now excludes every $d\ge3$ under the stated entropy hypothesis. Within the binary class, the fixed positive numerator reduces maximization to minimization of $B$.
+
+For the latter problem choose any two smallest weights. An optimal full binary tree has a pair of deepest sibling leaves. Place the chosen weights there by transpositions: exchanging a lighter weight at smaller depth with a heavier weight at larger depth never increases cost. Contracting those siblings reduces the depth sum by their total weight. The contracted tree must be optimal for the merged inventory, since any improvement would lift to the original one. Conversely every optimum for the merged inventory lifts to an optimum by adding back that constant. Induction gives the greedy rule~\cite{huffman}. A priority queue carries out the $n-1$ merges within the stated bound.
+\end{proof}
+
+\begin{corollary}\label{cor:heavy}
+For a fixed positive background of total mass $s_0$, let one additional weight $W$ tend to infinity. Eventually all maximizing trees consist of a binary root joining $W$ to a minimum-depth binary tree on the background. This description already holds whenever $W>s_0$ and the entropy bound in Theorem~\ref{th:huff} holds.
+\end{corollary}
+\begin{proof}
+The weight proportions tend to a unit vector, so their entropy tends to zero. In a minimum-depth binary tree, if $W$ is at depth $a>1$, interchange it with the subtree incident to the opposite side of the root. That subtree has mass $x\le s_0<W$, so the change in depth sum is $(a-1)(x-W)<0$. With $W$ at depth one the remaining variable cost is exactly the depth sum in the background tree. A one-leaf background has zero internal cost.
+\end{proof}
+
+\begin{proposition}\label{prop:order}
+Suppose a vertex of degree $p$ has an internal child of degree $q\ge p$. Compare any other child of the upper vertex, of mass $x$, with any child of the lower vertex, of mass $y$. A maximum requires $x\ge y$, and a minimum requires $x\le y$.
+\end{proposition}
+\begin{proof}
+Let $s$ be the lower vertex mass and interchange the two subtrees. With $\delta=x-y$, only the two indicated vertices change their local terms. Formula~\eqref{eq:score} gives $\Delta B=\delta$ and
+\[
+ \Delta A=(1/\ln q-1/\ln p)\{h(s+\delta)-h(s)-h(x)+h(y)\}.
+\]
+The braces equal $\int_0^\delta[h'(s+t)-h'(y+t)]\,dt$ and have the sign of $\delta$, since $s>y$ and $h'$ is strictly increasing. The prefactor is nonpositive. For positive scores this strictly lowers the ratio when $\delta>0$ and strictly raises it when $\delta<0$.
+\end{proof}
+
+In particular, a minimizing vertex of outdegree $p$ cannot have two internal children of degrees at least $p$. If their masses are $u,v$, comparison to the lightest child in each would give $u\le v/2$ and $v\le u/2$. Within the binary class every minimizer is consequently a caterpillar. Its heavier leaves must occur at weakly greater depth to maximize $B$. All such placements have the same depth sum and hence give all binary minimizers.
+
+\begin{proposition}\label{prop:three}
+For three leaves $x\le y\le z$ and $S=x+y+z$, the star is the unique maximum when $z/S<2-\log_2 3$. Above this threshold the maximizing trees are exactly the binaries with a heaviest leaf at depth one. At equality both types maximize. The minimizing trees are always the binaries with a lightest leaf at depth one.
+\end{proposition}
+\begin{proof}
+There are only the star and binary shapes. Their scores are $H_2(p)/\log_2 3$ and $H_2(p)/(2-t/S)$, respectively, where $t$ is the singleton at depth one. The latter increases strictly in $t$. Its denominator at $t=x$ is at least $5/3>\log_2 3$, by $2^5>3^3$. Comparing the two denominators at $t=z$ proves the maximum statement including equality and label ties.
+\end{proof}
+
+\section{Optimization over arbitrary arities}
+Fix one direction $\opt\in\{\min,\max\}$. For a nonempty set $U\subseteq V$, write $m(U)=\sum_{i\in U}w_i$ and $c_d(U)=h(m(U))/\ln d$. For a real parameter $\lambda$, let $F(U)$ be the optimum of $A-\lambda B$ over trees on $U$, with value zero on singletons. Define $G_d(k,U)$ to be the optimum sum of $F(C)-c_d(C)$ over partitions of $U$ into $k$ nonempty blocks.
+
+\begin{theorem}\label{th:dp}
+In exact real arithmetic with logarithms, comparisons and subset operations of unit cost, one parameter evaluation costs $K=O(n^2 3^n)$ operations and $O(n^2 2^n)$ stored values. Either extremal ratio can be found exactly in $O(K^2)$ operations sequentially, or $O(n^5 3^n)$ operations with batched comparisons and $O(K)$ storage. All labelled optima can be enumerated with additional time proportional to the expanded output.
+\end{theorem}
+\begin{proof}
+For $|U|\ge2$ split the root into its daughter blocks, and for $k\ge2$ split a partition at the unique block containing $\min U$. This yields
+\begin{align*}
+ G_d(1,U)&=F(U)-c_d(U),\\
+ G_d(k,U)&=\opt_{\substack{\min U\in C\subsetneq U\\|U\setminus C|\ge k-1}}
+        \bigl(G_d(1,C)+G_d(k-1,U\setminus C)\bigr),\\
+ F(U)&=\opt_{2\le d\le |U|}\bigl(c_d(U)-\lambda m(U)+G_d(d,U)\bigr).
+\end{align*}
+Compute by increasing size of $U$, first $G_d(k,U)$ for $k\ge2$, then $F(U)$, then $G_d(1,U)$. Induction proves correctness because the child contributions are additive and choices on disjoint daughter blocks are independent. Summing the number of submasks over all masks gives $3^n$. The two integer indices $d,k$ account for the other factors in time and space. A predecessor per state returns one witness.
+
+Let $r$ be the extremal ratio. Since every tree on $V$ has $B>0$, $F(V)$ is positive at $\lambda<r$, zero at $r$ and negative at $\lambda>r$, for either direction. Simulate the program at the unknown $r$ using parametric search~\cite{dinkelbach,megiddo}. Once the preceding decisions are fixed, both alternatives in each comparison are affine forms in $\lambda$. Parallel forms can be compared by their intercepts. For a finite crossing at $q$, evaluate $F(V)$ at $q$. Its sign locates $r$ relative to the crossing and therefore resolves the comparison at $r$. Equality returns $r=q$. If the simulation finishes, its last chosen affine form is $A(T)-\lambda B(T)$ for an attaining tree, so its zero gives $r$. At most $O(K)$ oracle calls suffice.
+
+For the faster bound, implement each extremum by a balanced tree of comparisons. Each size layer has comparison depth $O(n)$, including the choice among degrees after the partition maxima. There are $O(n^2)$ comparison layers in all and $O(K)$ gates. Once previous choices are known, sort the finite crossings in one layer and locate $r$ in the list by binary search using $O(\log K)$ oracle calls. The gate sorting across layers costs $O(K\log K)$. The oracle work costs $O(n^2 K\log K)$. Since $\log K=O(n)$, this gives the bound. Finally rerun at $r$ and save all attaining alternatives, at most $O(K)$ edges. Reading back the daughter blocks in their anchored order enumerates every unordered labelled optimizer. Subset partitions have unique decompositions at each anchor.
+\end{proof}
+
+For $t$ distinct weights with multiplicities $m_1,\ldots,m_t$, replace subsets by vectors of counts. The number of vectors is $P=\prod_i(m_i+1)$ and the number of pairs of a vector and subvector is $C=\prod_i\binom{m_i+2}{2}$. One may maximize or minimize over every nonempty proper subvector as first block: repeated descriptions of a partition have identical objective. One evaluation takes $O(t n^2 C)$ operations and $O(n^2P)$ value storage plus vector indices. Squaring the time bound again suffices for exact sequential search. At fixed $t$ this is polynomial in $n$. To recover all labelled solutions, distribute equal-weight labels over the optimal shapes and identify duplicates.
+
+\section{Certificates for rational input}
+Clear denominators and divide by the greatest common divisor, giving positive integer weights of sum $M$. Set $H=(n-1)M$. Every feasible depth sum is an integer in $[M,H]$.
+
+\begin{theorem}\label{th:round}
+For $b\ge0$, $Q=2^b$ and $C_0=3n-3$, either true extremum can be enclosed within $E=C_0/(QM)$ of a returned rational value. A returned tree has true score within $2E$ of that extremum. Except for coefficient preparation the algorithm takes $O(n^2 3^n[b+\log(H+1)])$ integer arithmetic operations per extremum. A further parameter evaluation can certify strict labelled uniqueness and eventually succeeds as $b$ grows whenever the true labelled optimum is unique.
+\end{theorem}
+\begin{proof}
+For each subset mass $s$ and relevant degree $d$ choose an integer $c_{s,d}$ within one of $Qs\ln(s)/\ln d$. One obtains such coefficients by enclosing both logarithms between adjacent representable neighbors of their correctly rounded decimal values, performing interval arithmetic on exact rational endpoints, and increasing the precision until the chosen integer has the required bound. At $s=1$ take zero. Replace the coefficients in the numerator by these integers and write the resulting sum as $N(T)$. With $I$ internal vertices its number of signed terms is $I+(n+I-1)\le C_0$. Thus
+\begin{equation}\label{eq:error}
+ |N-QA|\le C_0,\qquad |N/(QB)-J^1|\le E
+\end{equation}
+uniformly. Taking extrema and using the same inequality at the chosen witness gives both error bounds.
+
+Distinct surrogate ratios $N/B$ are separated by at least $H^{-2}$, by cross-multiplication. All lie in $[-3,Q+3]$ because $J^1\in(0,1]$ and $C_0/M<3$. Bisect on the grid of denominator $H^2+1$ using the subset recurrence for the integer residual $vN-uB$ at $u/v$. A zero residual gives the exact surrogate optimum. Otherwise, once adjacent grid points bracket it, select an attaining residual witness at the lower endpoint for maximization or the upper endpoint for minimization. Its ratio is in the bracket: for maximization its residual there is positive, and its own ratio cannot exceed the optimum. The minimum case reverses both comparisons. The bracket has room for only one attainable ratio, giving an exact surrogate optimizer. The number of evaluations is $O(b+\log(H+1))$. Up to $O(n2^n)$ logarithmic coefficients may be needed. Integer arithmetic counts must be multiplied by the relevant bit costs.
+
+For the uniqueness test, let $T_0$ be the witness, $B_0=B(T_0)$, $r=N(T_0)/B_0$, and let $\CC(T)$ be the internal descendant leaf sets of $T$. Adding singletons and taking immediate set inclusions reconstructs the labelled tree, hence
+\[
+ d(T,T_0)=|\CC(T)\mathbin{\triangle}\CC(T_0)|
+\]
+is positive at every competitor. It equals $|\CC(T_0)|$ plus the sum of $1-2\mathbf{1}_{\{U\in\CC(T_0)\}}$ over the internal clades $U$ of $T$. This makes it additive in the recurrence. Set $k_0=\lfloor C_0(1+H/B_0)\rfloor+1$. For maximization evaluate
+\[
+ \max_T\{N(T)-rB(T)+k_0 d(T,T_0)\}.
+\]
+If it is zero, every competitor satisfies $N(T)-rB(T)\le-k_0$ and consequently
+\[
+ Q\bigl[A(T)-A(T_0)B(T)/B_0\bigr]
+       \le -k_0+C_0(1+B(T)/B_0)<0 .
+\]
+For a minimum use $\min$ and subtract the penalty. If the true optimum is unique, the finite set of competitors has a positive true gap. Thus for all sufficiently large $Q$ the surrogate has the same unique optimizer. Its scaled residual advantage grows linearly in $Q$ while the rounding errors and the finitely many clade penalties remain bounded, proving eventual success.
+\end{proof}
+
+The Python program implements these enclosures and strict certificates. A failed uniqueness test leaves the interval valid. The general mixed-degree bit algorithm gives neither a finite equality test for all logarithmic ties nor a universal precision at which they can be separated.
+
+\begin{proposition}\label{prop:common}
+If the allowed degrees are powers of a single integer $a\ge2$, exact comparisons and all ties for positive rational weights can be obtained using rational arithmetic. For feasible inputs a direct bound is $O(n^2 3^n(H+1)^2)$ rational operations for the partition recurrences, together with integer exponentiation for the local factors and final comparisons.
+\end{proposition}
+\begin{proof}
+Discard degrees above $n$. Put $L=\operatorname{lcm}\{j:a^j\text{ is allowed}\}$ over the remaining degrees. For a tree using $d_v=a^{j_v}$ define
+\[
+ R(T)=\exp(L\ln(a) A(T))
+ =\prod_{v\ {\rm internal}}
+ \left(\frac{m_v^{m_v}}{\prod_{u\ {\rm child\ of}\ v}m_u^{m_u}}\right)^{L/j_v}.
+\]
+This identity follows termwise from \eqref{eq:score}. Store in each subtree state, for every attainable depth sum $D$, the extremal rational product. For partition states combine the child products times their factors $m_u^{-m_uL/j_v}$ using multiplication and convolution of depth sums. Insert the parent factor $m_v^{m_vL/j_v}$ and its depth contribution $m_v$ when forming the root state. All factors are positive, so extrema of independent products can be combined. For a fixed $D$, ordering scores is equivalent to ordering products. At the final state compare $R_D^{D'}$ with $R_{D'}^D$, exactly, retaining every equality for traceback.
+
+The two depth indices in each convolution cost at most $(H+1)^2$. Before cancellation, a single tree product uses $O(nLM\log(M+1))$ bits in its numerator and denominator by summing the local exponents times $\log(M+1)$. The final comparison increases this bound by at most a factor $H$. Integer powering therefore has finite bit cost, with dependence on the magnitudes of the weights. The general interval program implements Theorem~\ref{th:round}. This common-base recurrence is a separate exact algorithm.
+\end{proof}
+
+\subsection*{A finite change of minimizing head}
+In the single-heavy-leaf model with unit background weights, optimal head size is nonincreasing. For the heterogeneous background $(1,1,22)$, increasing $W$ from $24$ to $25$ strictly increases that size from two to three. Up to exchanging the unit leaves the respective unique minimizing weighted trees are $(1,(1,(22,24)))$ and $(1,(1,22,25))$, where parentheses denote an internal vertex. The parent paper gives a different background with repeated reversals.
+
+\begin{center}
+\input{heterogeneous-table.tex}
+\end{center}
+
+Each entry $u$ encloses the minimum for its shape strictly between $10^{-6}u$ and $10^{-6}(u+1)$. Root degree and child leaf counts give these five shapes. The two cases with child counts $(1,3)$ are distinguished by the degree of the three-leaf root. Recursively partitioning the label set into nonempty child blocks gives all 26 placements. For each, \eqref{eq:score} is evaluated using rational intervals. Explicitly, write each logarithm argument as $2^e y$ with $1\le y<2$ and use $\ln(2^e y)=e\ln2+\ln y$. For $1\le x\le2$ put $z=(x-1)/(x+1)$ and sum $2\sum_{j=0}^{24}z^{2j+1}/(2j+1)$. Its positive remainder is at most $2z^{51}/[51(1-z^2)]$ by the geometric series. Taking minima of the lower and upper bounds produces the table. Comparing every lower bound with the smallest upper bound leaves a single weighted shape in each column. The archived table generator performs these comparisons with integers and fractions.
+
+\section*{Evidence and provenance}
+This supplement publishes the E01 results from revision\par\noindent
+\texttt{d351da7e89af23a164b573d0624170869d1a4b00}.
+The companion README maps propositions to the written sources, Lean declarations and executable checks. The formal search relates its Boolean decision to existence of an actual weighted tree. The subset programs and their complexity analyses have written correctness proofs. The release includes the original rational programs, their finite checks, and a scoped Lean project. AI systems assisted the original proof exploration, programming and formalization, and assisted the English preparation and verification of this supplement. Independent specialist review has not been recorded.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{dinkelbach} W. Dinkelbach, On nonlinear fractional programming, \emph{Management Sci.} \textbf{13} (1967), 492--498. \href{https://doi.org/10.1287/mnsc.13.7.492}{doi:10.1287/mnsc.13.7.492}.
+\bibitem{goulden} I. P. Goulden, A. Granville, L. B. Richmond and J. Shallit, Natural exact covering systems and the reversion of the M\"obius series, \href{https://arxiv.org/abs/1711.04109v3}{arXiv:1711.04109v3} (2017).
+\bibitem{huffman} D. A. Huffman, A method for the construction of minimum-redundancy codes, \emph{Proc. IRE} \textbf{40} (1952), 1098--1101. \href{https://doi.org/10.1109/JRPROC.1952.273898}{doi:10.1109/JRPROC.1952.273898}.
+\bibitem{lemant} J. Lemant, C. Le Sueur, V. Manojlovi\'c and R. Noble, Robust, universal tree balance indices, \emph{Syst. Biol.} \textbf{71} (2022), 1210--1224. \href{https://doi.org/10.1093/sysbio/syac027}{doi:10.1093/sysbio/syac027}.
+\bibitem{manoj} V. Manojlovi\'c, A. Ahmed, Y. Viossat and R. Noble, Expected and minimal values of a universal tree balance index, \href{https://arxiv.org/abs/2507.08615v1}{arXiv:2507.08615v1} (2025).
+\bibitem{megiddo} N. Megiddo, Combinatorial optimization with rational objective functions, \emph{Math. Oper. Res.} \textbf{4} (1979), 414--424. \href{https://doi.org/10.1287/moor.4.4.414}{doi:10.1287/moor.4.4.414}.
+\bibitem{schubr} S. Schubr, Brooms uniquely minimize the universal tree balance index for equally weighted leaves, \href{https://research.luminaryoddities.org/brooms-uniquely-minimize-universal-tree-balance-index-equally-weighted-leaves/v/1}{Luminary Research Archive, edition 1} (29 November 2026).
+\bibitem{p01} KJye Wang, Global broom minimizers and phase transitions of a weighted tree balance index, preprint version 0.1 (2026). \href{https://doi.org/10.5281/zenodo.24726107}{doi:10.5281/zenodo.24726107}.
+\bibitem{p02} KJye Wang, Optimizing a universal tree balance index under mass and topology constraints, version 0.1 (2026). \href{https://doi.org/10.5281/zenodo.24726789}{doi:10.5281/zenodo.24726789}.
+\end{thebibliography}
+\end{document}

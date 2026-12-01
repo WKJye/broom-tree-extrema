@@ -1,0 +1,2 @@
+W=24 winning weighted tree (((22,24),1),1)
+W=25 winning weighted tree ((1,22,25),1)

@@ -1,0 +1,18 @@
+Broom.Model: 8 theorems
+Broom.Tree: 60 theorems
+WeightedBroom: 63 theorems
+Mono: 24 theorems
+Curves: 14 theorems
+Broom.Entropy: 18 theorems
+JumpCurvature: 40 theorems
+ExtensionExtremaExchange: 119 theorems
+ExtensionExtremaBroom: 68 theorems
+ExtensionHuffman: 83 theorems
+ExtensionExtrema: 92 theorems
+ExtensionCloneEntropy: 27 theorems
+ExtensionMatching: 154 theorems
+ExtensionLeafMerge: 36 theorems
+ExtensionMergeSearch: 58 theorems
+ExtensionFullScoreGap: 27 theorems
+ExtensionRatioCertificates: 41 theorems
+932 theorems across 17 mathematical modules passed the axiom audit.

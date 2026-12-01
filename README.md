@@ -6,6 +6,8 @@
 
 [Zenodo archive](https://zenodo.org/records/24726107) · [Read the paper (PDF)](manuscript/manuscript.pdf) · [Theorem map](verification/theorem_mapping.md) · [Verification report](verification/verification_report.md) · [Source and literature history](verification/provenance.md)
 
+**Supplement E01 (v1.0.0).** Prescribed-weight maxima, full-score recognition, exact search and rational certificates. [Supplement and proof map](supplements/e01-maxima/) · [Supplement PDF](supplements/e01-maxima/supplement.pdf) · [Supplement release](https://github.com/WKJye/broom-tree-extrema/releases/tag/supplement-e01-v1.0.0)
+
 ## Abstract
 
 We determine every minimizer of the entropy-based tree balance index $J^1$ among rooted trees with prescribed positive leaf weights, zero internal weights and no unary vertices. Every minimizer is a broom. Its heaviest leaves occupy the terminal star and the remaining weights increase weakly along the binary handle. This extends the equal-weight broom theorem of Schubr and reduces global optimization to sorting and a linear scan. For a single leaf of weight $W\ge1$ and unit background weights, the optimal head shrinks monotonically. There are no switches through four leaves, only adjacent switches from five to 24 leaves, and exactly one nonadjacent switch for every larger leaf count, into the binary caterpillar. We determine the subsequential limits of the normalized first threshold and a second-order expansion for the last. A heterogeneous background permits repeated reversals before the eventual head size stabilizes.
