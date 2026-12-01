@@ -1,0 +1,93 @@
+\section{Introduction}
+How small can a tree balance index be when the weights of its leaves are
+prescribed? For the index $J^1$ of Lemant, Le Sueur, Manojlovi\'c and
+Noble~\cite{lemant2022}, the answer depends on two features of a rooted
+tree. An unbalanced split reduces the local entropy. Moving a split closer
+to the root also changes the weight assigned to it in the index. Minimizing
+the ratio requires controlling both effects, even when the leaves have equal
+weight.
+
+For full binary trees the entropy numerator telescopes, leaving a weighted
+path-length problem. For example, the classical coding construction of
+Huffman~\cite{huffman1952} minimizes weighted path length and hence maximizes
+$J^1$ within the binary class~\cite[Prop.~2.3.2]{manojlovic2023}. Allowing
+vertices of higher degree changes the entropy numerator as well. In his
+doctoral thesis, Manojlovi\'c proposed that a least balanced leafy tree is a
+\emph{broom}, a binary handle ending in a star
+\cite[Conj.~2.3.2]{manojlovic2023}. Manojlovi\'c, Ahmed, Viossat and
+Noble~\cite[Conj.~5]{manojlovic2025} stated the equal-weight conjecture
+explicitly and reported exhaustive verification through twelve leaves.
+They also proved that the binary caterpillar minimizes precisely for
+$n\le4$ in the equal-weight model (Proposition~4) and derived the
+large-$n$ optimum within a family of brooms (Proposition~6).
+
+A public preprint by Schubr~\cite[Thm.~1.1]{schubr2026}, dated
+29 November 2026, proves the equal-weight conjecture, uniqueness, the
+half-head bound, and monotonicity of the optimal head in $n$. It also
+classifies equality in the half-head bound. Schubr's structural proof
+uses an induction on the integer leaf counts of the root subtrees.
+Theorem~\ref{thm:global} gives a weighted proof of the conjecture as part
+of a classification for arbitrary prescribed positive leaf weights. A local replacement
+eliminates multifurcating vertices above the head. Its two alternatives
+match the old denominator in convex combination and strictly improve the
+numerator in that combination. A second exchange eliminates every binary
+fork with two internal children. Once the topology is a broom, the same
+comparison between entropy and depth determines the position of every weight.
+Thus the tree problem reduces to comparing $n-1$ explicit numbers.
+
+The choice among these $n-1$ heads records how the shape responds to a
+change of weights. For equal weights we prove uniqueness, the half-head
+bound observed in~\cite[Fig.~4A]{manojlovic2025}, and monotonicity in the
+number of leaves. We then vary a single leaf of weight $W$ while keeping
+all other weights one. Every pair of head scores crosses at most once.
+In the resulting sequence of minimizers, the first possible nonadjacent
+jump occurs at exactly 25 leaves. Figures~\ref{fig:phase-diagram} and~\ref{fig:boundary} show the switch patterns.
+The first threshold exhibits a lattice
+oscillation, whereas the last threshold has a two-term asymptotic expansion.
+Allowing unequal background weights changes even the direction of motion:
+the optimal head can grow, shrink and grow again.
+
+For a single heavy leaf, the score used below specializes a formula for arbitrary head
+weights and a unit handle~\cite[Prop.~2.3.5, Eq.~(2.35)]{manojlovic2023}.
+The phase diagram in~\cite[Secs.~2.7--2.8]{manojlovic2025} varies a common
+head weight. Changing the head size in that family also changes the weight
+multiset when the common weight differs from one. Here all competitors at
+a fixed $W$ have the same prescribed multiset. The distinction allows a
+comparison across all tree shapes and all placements.
+
+\section{Trees, masses and entropy}
+A \emph{tree} is a finite rooted tree with $n\ge2$ leaves and at least two
+children at each internal vertex. Children are unordered. Each leaf has
+positive real weight and each internal vertex has intrinsic weight zero.
+Write $M_v$ for the total weight of the leaves descended from $v$,
+including $v$ itself when it is a leaf. Write $I(T)$ for the internal vertices,
+$C(v)$ for the children of $v$, and $d_v=|C(v)|$.
+Throughout, $\log$ is the natural logarithm, $h(x)=x\log x$, and depth is
+measured in edges from the root.
+
+\begin{definition}
+The leafy-tree index $J=J^1$ of~\cite{lemant2022} is $J(T)=N(T)/D(T)$, where
+\begin{equation}\label{eq:index}
+\begin{split}
+ N(T)&=\sum_{v\in I(T)}
+ \frac{h(M_v)-\sum_{u\in C(v)}h(M_u)}{\log d_v},\\
+ D(T)&=\sum_{v\in I(T)}M_v
+     =\sum_{\ell\text{ leaf}}w_\ell\operatorname{depth}(\ell).
+\end{split}
+\end{equation}
+\end{definition}
+The identity for $D$ counts each leaf once at each proper ancestor.
+The contribution to $N$ is $M_v$ times the base-$d_v$ Shannon entropy of
+the child proportions. Strict positivity of every weight gives $0<J\le1$.
+Multiplying every weight by the same positive factor leaves $J$ invariant.
+
+\begin{definition}
+In a broom $B_{n,k}$ the deepest internal vertex has $k$ leaf children,
+called the \emph{head}. Each of its $n-k$ ancestors is binary with one leaf
+child. These ancestors form the \emph{handle}. Thus the handle length is
+$j=n-k$ and the head size is $2\le k\le n$. The cases $k=2$ and $k=n$ give
+the binary caterpillar and the star, respectively.
+\end{definition}
+A weighted shape is considered up to a root-preserving isomorphism
+preserving leaf weights. If leaves carry distinct labels, each assignment
+consistent with those weights can be recovered at the end.

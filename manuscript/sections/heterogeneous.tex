@@ -1,0 +1,91 @@
+\section{A growing weight on a heterogeneous background}\label{sec:heterogeneous}
+
+Fix $m=n-1\ge1$ positive weights $w_1\le\cdots\le w_m$. Increase the
+weight $W$ of the remaining leaf. Once $W\ge w_m$, Theorem~\ref{thm:global}
+puts it in the head in every minimizer, up to exchanges of equal weights.
+For $1\le r\le m$, form the sorted broom with $W$ and the $r$ largest
+background weights in its head. The depth of $W$ is $d=m-r+1$. Group
+the background leaves by the level at which they leave the path to $W$.
+The groups $G_1,\ldots,G_d$ are $\{w_1\},\ldots,\{w_{d-1}\}$ and the
+multiset $\{w_d,\ldots,w_m\}$. Write $a_j=|G_j|$ and
+$S_j=\sum_{w\in G_j}w$, with multiplicities. Set
+\begin{equation}\label{eq:hetero-keys}
+ L_r=\sum_{j=1}^d\frac{S_j}{\log(1+a_j)},\qquad
+ C_r=\sum_{j=1}^d\frac{S_j-\sum_{w\in G_j}h(w)}{\log(1+a_j)}.
+\end{equation}
+
+\begin{theorem}[Eventual head size]\label{thm:hetero-limit}
+For $1\le r\le m$, order the triples
+\[
+ (L_r/d,\ C_r/d,\ -r),\qquad d=m-r+1,
+\]
+lexicographically and write $r_*$ for the unique minimizing index.
+There is a finite $W_0$ such that for every $W>W_0$ the unique global
+minimizer, up to sibling order and exchanges of equal weights, is the
+sorted broom with head size $r_*+1$.
+\end{theorem}
+\begin{proof}
+It suffices to compare the $m$ sorted brooms. On the path to $W$, at
+level $j$ the numerator contains
+$[h(W+x)-h(W+y)-\sum_{w\in G_j}h(w)]/\log(1+a_j)$, with
+$x=\sum_{\ell=j}^d S_\ell$ and $y=x-S_j$. The expansion of
+$h(W+x)-h(W+y)$ is $(x-y)(\log W+1)+\varepsilon$, where
+\[
+ 0\le\varepsilon=\int_y^x\log(1+u/W)\,du\le (x^2-y^2)/(2W).
+\]
+The bounds telescope on summation after replacing each reciprocal
+logarithm in the upper bound by $1/\log 2$. Consequently
+$N=L_r\log W+C_r+O(W^{-1})$. Also
+$D=dW+D_r$, where $D_r=\sum_j j S_j$ is the background contribution
+to weighted depth. Division gives
+\[
+ J_{r+1}=\frac{L_r}{d}\frac{\log W}{W}+\frac{C_r}{dW}
+  -\frac{L_r}{d}\frac{D_r}{d}\frac{\log W}{W^2}+O(W^{-2}).
+\]
+The first two entries of the key compare the first two terms. For the
+third we have $D_r/d=\sum_{i=1}^m w_i\min(i/d,1)$, strictly increasing
+in $r$ since $d$ decreases and even the $i=1$ summand strictly
+increases. As $L_r>0$, the larger $r$ wins every tie in the first two
+terms. Finitely many strict eventual comparisons have a common finite
+threshold, which may be taken at least $w_m$.
+\end{proof}
+
+With a sorted background, prefix and suffix sums evaluate all keys in
+linear time in the same real-arithmetic model as \eqref{eq:broom-scan}.
+These keys determine the eventual head size. For example, the background
+$(1,1,9)$ gives respective leading coefficients $11/(3\log2)$,
+$(1/\log2+10/\log3)/2$, and $11/\log4$ for head sizes $2,3,4$.
+The middle coefficient is the smallest since $2^{30}<3^{19}$. Thus
+three leaves remain in the head for all sufficiently large $W$.
+
+\begin{proposition}[Three reversals of the ordering]\label{prop:hetero-switch}
+For background weights $(2,4,20)$ and $W=21,25,50,8000$, respectively,
+the unique globally minimizing head sizes are $2,3,2,3$. The order of
+the scores for sizes $2$ and $3$ changes in each of the three intervening
+open intervals.
+\end{proposition}
+\begin{proof}
+At all four values $W>20$. Theorem~\ref{thm:global} and
+Corollary~\ref{cor:no-star} leave only the two sorted brooms with head
+sizes $2$ and $3$. Table~\ref{tab:heterogeneous} compares the winner with all placements
+of all tree shapes. The score gap is the smallest score
+of any other unordered labelled tree minus the winning score.
+\input{sections/four-table}
+
+For completeness, the computation enumerates all trees by partitioning
+the label set at the root and applying the same rule recursively on each
+block. The partitions by child sizes are $1+1+1+1$, $1+1+2$, $2+2$, and
+$1+3$, the last allowing two shapes on the three labels. This gives
+$1+6+3+4+12=26$ trees. At each split the numerator follows directly from
+its child masses. For each integer logarithm write $x=2^e u$ with
+$1\le u<2$. For $1\le v\le2$, $z=(v-1)/(v+1)$, enclose $\log v$ by
+\[
+ P=2\sum_{j=0}^{24}\frac{z^{2j+1}}{2j+1},\qquad
+ P\le\log v\le P+\frac{2z^{51}}{51(1-z^2)}.
+\]
+This follows from the power series for $2\operatorname{arctanh}z$.
+Using the bounds for $v=u,2$ and rational interval arithmetic gives the
+positive gaps in Table~\ref{tab:heterogeneous}. Finally the two sorted scores are continuous
+on $W>20$; their strict ordering alternates at the four samples.
+Figure~\ref{fig:heterogeneous} shows the corresponding score comparison.
+\end{proof}

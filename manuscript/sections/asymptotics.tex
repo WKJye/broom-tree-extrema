@@ -1,0 +1,235 @@
+\section{Asymptotics of the critical weights}\label{sec:asymptotics}
+The first and last switches occur on different scales. We begin at the
+initial end, where the integer rounding of the optimal handle length
+determines the location of the first transition.
+
+\subsection{The handle at weights at most proportional to the leaf count}
+\begin{theorem}\label{thm:handle}
+Suppose $m=n-1\to\infty$ and $W/m\to v\in[0,\infty)$ with $W\ge1$.
+For every minimizing head the handle length $j=m-s=n-k$ satisfies
+\[
+ j\sim m\sqrt{\frac{2c(1+v)}{\log m}} .
+\]
+In particular $W_{\rm first}=o(n)$ and, for all sufficiently large $n$,
+the first transition has exactly two minimizing heads, of sizes $k_0$
+and $k_0-1$, where $k_0$ is the initial optimum.
+\end{theorem}
+\begin{proof}
+Write $L=\log m$ and $q=1+W/m$. The following bounds hold uniformly
+for $1\le W\le M m$ with $M$ fixed. For $s\le m/2$,
+\[
+ P_s\ge\int_s^m(1+\log x)\,dx\ge(m-s)L,\qquad
+ B_s=(j+1)m(q-j/(2m)).
+\]
+Hence $mR_s\ge(1-O(1/m))L/(q-1/4)$.
+The trial value $j=\lceil m/\sqrt L\rceil$ gives $mR_s\le L/q+O(\sqrt L)$:
+the handle contributes at most $j(L+O(1))$ to $P_s$, and the head
+contributes $O(m)$. The gap between these bounds is positive for large
+$m$, uniformly for bounded $q$. Thus every optimizer has $s>m/2$.
+
+On this remaining range, put $g(x)=1+\log(W+x)$. Then
+$\int_s^m g=j[L+O(1)]$ and $H(s,W)=s[L+O(1)]$; for the latter
+bound integrate $1+\log x\le g(x)\le g(m)$. Consequently
+\begin{equation}\label{eq:handle-expand}
+ P_s=jL+cm+O(j+m/L),\qquad B_s=(j+1)m(q-j/(2m)).
+\end{equation}
+In particular $P_s/(j+1)\ge L+cm/[2(j+1)]-O(1)$ for large $m$.
+Using $1/(q-j/(2m))\ge1/q+j/(2mq^2)$ gives, with positive constants
+depending only on $M$,
+\[
+ mR_s\ge L/q+C_1m/(j+1)+C_2jL/m-C_3 .
+\]
+The trial bound therefore puts $x=(j+1)\sqrt L/m$ in a fixed compact
+subinterval of $(0,\infty)$ at every minimizer. Expanding
+\eqref{eq:handle-expand} uniformly on such an interval yields
+\[
+ mR_s=L/q+\sqrt L\left(\frac{c}{qx}+\frac{x}{2q^2}\right)+O(1).
+\]
+The expression in parentheses has its unique minimum at $x=\sqrt{2cq}$.
+Choosing the nearest feasible integer $j$ approximates this point to
+$O(\sqrt L/m)$. Compactness and uniqueness thus force all minimizing $x$
+to converge to $\sqrt{2c(1+v)}$.
+
+For every fixed $v>0$, the minimizing handles at $W=vm$ are asymptotically
+$\sqrt{1+v}$ times the initial one, so the first switch occurs by $vm$ for
+large $m$. This proves $W_{\rm first}/m\to0$. At the first threshold all
+minimizers now satisfy the handle law with $v=0$ and have more than two
+head leaves. Lemma~\ref{lem:adjacent} and Theorem~\ref{thm:crossing}
+identify the two tied heads and their order.
+\end{proof}
+
+\subsection{The first threshold and its lattice oscillations}
+Let $j_0=n-k_0$, define $Y(j,W)=m R_{m-j}(W)$ by the real extension
+of \eqref{eq:single-score}, and let
+$d_m=Y(j_0+1,1)-Y(j_0,1)$ for sufficiently large $m$.
+This strictly positive quantity can be computed at the single weight one.
+
+\begin{theorem}\label{thm:first-asymptotic}
+As $m=n-1\to\infty$,
+\[
+ W_{\rm first}-1\sim \frac{m^2}{\log m}\,d_m,\qquad
+ W_{\rm first}-1\le (1+o(1))\sqrt{\frac{\log m}{2c}} .
+\]
+The set of subsequential limits of
+$(W_{\rm first}-1)/\sqrt{\log n/(2c)}$ is exactly $[0,1]$.
+\end{theorem}
+
+\begin{proof}
+Put $L=\log m$, $s=m-j$, $g(x)=1+\log(W+x)$, and use the representation
+\[
+ U=\frac{cH(s,W)}{\log(s+1)},\quad
+ P=\int_s^m g(x)\,dx+U,\quad A=P/(j+1).
+\]
+Putting $b=W+m-j/2$ and $V=m/b$, we have $Y=VA$.
+We first record estimates on windows $1\le W\le K\sqrt L$ and
+$u=j\sqrt L/m$ in a fixed compact subinterval of $(0,\infty)$,
+with fixed $K$. All asymptotic estimates below hold uniformly there.
+Here $s\sim m$, $g(s)=L+O(1)$, $H(s,W)=s[L+O(1)]$, and $U\sim cm$.
+Regarding $U$ as a function of $s,W$, differentiation gives
+\[
+ U_s=O(1),\quad U_{ss}=O(m^{-1}),\quad
+ U_W=c\log(1+s/W)/\log(1+s)=c+o(1),\quad U_{sW}=O(m^{-1}).
+\]
+Indeed $g'(s)=1/(W+s)$ and the first two $s$-derivatives of
+$1/\log(1+s)$ are $O(1/(mL^2))$ and $O(1/(m^2L^2))$.
+Thus $P_j=g(s)-U_s=L+O(1)$, $P_{jj}=O(1/m)$,
+$P_W=U_W+\int_s^m dx/(W+x)=c+o(1)$ and $P_{jW}=O(1/m)$.
+These bounds give
+\begin{align*}
+ A&=L+(1+o(1))cm/j+O(1),&
+ A_j&=(P_j-A)/(j+1)\sim-cm/j^2,\\
+ A_{jj}&=(P_{jj}-2A_j)/(j+1)\sim 2cm/j^3,&
+ A_W&\sim c/j,\qquad A_{jW}\sim-c/j^2.
+\end{align*}
+For the last equivalence use $A_{jW}=(P_{jW}-A_W)/(j+1)$.
+Directly, $V\sim1$, $V_j\sim1/(2m)$, $V_W\sim-1/m$,
+$V_{jj}=O(m^{-2})$ and $V_{jW}\sim-1/m^2$. In $Y_{jW}$ the terms
+$VA_{jW}$ and $V_WA_j$ contribute $-c/j^2$ and $c/j^2$ to leading
+order; $V_j A_W=o(L/m^2)$, leaving $V_{jW}A\sim-L/m^2$. We obtain
+\begin{align}
+ Y_j&=L/(2m)-cm/j^2+o(L/m),\nonumber\\
+ Y_{jj}&\sim 2cm/j^3,\qquad Y_{jW}\sim-L/m^2 .\label{eq:jets}
+\end{align}
+
+Write $D(j,W)=Y(j+1,W)-Y(j,W)$. At $W=1$,
+$D(j_0-1,1)<0<d_m=D(j_0,1)$. The two consecutive differences differ by
+the integral of $Y_{jj}$ against the unit-mass triangular kernel on
+$[j_0-1,j_0+1]$. Since $j_0\sim m\sqrt{2c/L}$ by Theorem~\ref{thm:handle},
+\[
+ 0<d_m\le (1+o(1))L^{3/2}/(\sqrt{2c}\,m^2).
+\]
+On the above weight window,
+$D_W(j_0,W)=\int_{j_0}^{j_0+1}Y_{jW}(u,W)\,du\sim-L/m^2$.
+For fixed $K>2/\sqrt{2c}$ this gives a zero of $D(j_0,W)$ before
+$K\sqrt L$. The first transition is precisely the tie with this adjacent
+competitor by Theorem~\ref{thm:handle}, and a pair can tie only once.
+Integrating $D_W$ up to the root gives the asserted equivalence,
+including subsequences on which $d_m$ is unusually small.
+
+To identify the oscillations, extend $m$ to a positive real variable at
+$W=1$. On the interval $\sqrt{2c}/2\le j\sqrt L/m\le2\sqrt{2c}$,
+$D(j,1)$ has opposite signs at the two ends by \eqref{eq:jets}, and
+$D_j=\int_j^{j+1}Y_{jj}(u,1)\,du>0$. Its unique root $z(m)$ satisfies
+$z(m)\sqrt L/m\to\sqrt{2c}$ by the estimate for $Y_j$.
+For large integer $m$, $j_0$ lies in this interval and both neighbors of
+$j_0$ have greater scores. Hence $j_0=\lceil z(m)\rceil$, the root is
+nonintegral, and another integration gives
+\[
+ d_m=(1+o(1))(\lceil z(m)\rceil-z(m))\,
+          L^{3/2}/(\sqrt{2c}\,m^2).
+\]
+
+It remains to show that the rounding errors realize every phase. For
+$W=1$, writing $h(x)=x\log x$, we have
+$P=h(m+1)-h(m-j+1)+c(m-j+1)$. At fixed $j$ this gives
+$P_m=c+\log((m+1)/(m-j+1))=O(1)$ and $P_{jm}=1/(m-j+1)=O(1/m)$.
+Consequently $A_m=O(1/j)$ and $A_{jm}=O(1/j^2)$. With
+$V_m=O(j/m^2)$ and $V_{jm}=O(1/m^2)$ it follows that $Y_{jm}=O(L/m^2)$.
+The same bound holds for $D_m$. At $z(m)$ we have
+$D_j\sim L^{3/2}/(\sqrt{2c}\,m^2)$; implicit differentiation yields
+$z'(m)=O(1/\sqrt L)$. Since $z$ is continuous and unbounded, for each
+$0<\theta<1$ there exist real $m_i\to\infty$ with $z(m_i)=i+\theta$.
+Rounding $m_i$ to the nearest integer changes $z(m_i)$ by $o(1)$.
+Thus $1-\theta$ is a subsequential limit of the rounding errors. Their
+closed cluster set is $[0,1]$. The preceding equivalence and $\log n\sim
+\log m$ give the claimed normalization.
+\end{proof}
+
+\subsection{The terminal threshold and the departing head}
+\begin{theorem}\label{thm:last-asymptotic}
+At $W=W_{\rm last}(n)$, let $s+1>2$ be any head tied with the caterpillar.
+As $n\to\infty$,
+\[
+ s\sim\frac{n}{\log n},\qquad
+ W_{\rm last}(n)=\frac{n}{2c}
+    \bigl(\log n-\log\log n-2-c+o(1)\bigr).
+\]
+In particular every fixed head size $k\ge3$ disappears from the entire
+phase diagram for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Use $E_x=H(x,W)/x$ and $\delta_s=(n-s)/(2W+n)$. The criterion in
+\eqref{eq:terminal-condition} compares $(1-1/s)(1-\delta_s)E_m/E_s$
+with $a(s)=1-c/\log(s+1)$. Since $g$ increases, $E_m/E_s\ge1$.
+First take $W=\alpha n\log n$ with $\alpha>1/(2c)$.
+If $s\to\infty$, then $\log(s+1)/s\to0$ and
+$\limsup\delta_s\log(s+1)\le1/(2\alpha)<c$; for bounded
+$s\ge2$, $\log(s+1)/s<c$ and $\delta_s\to0$.
+By subsequences these inequalities imply strict victory for the
+caterpillar over all $s$ for large $n$.
+If $0<\alpha<1/(2c)$, choose $s=\lfloor n/(\log n)^2\rfloor$.
+The bound $1+\log W\le E_x\le1+\log(W+m)$ gives
+$E_m/E_s=1+O(1/\log^2 n)$, while $\delta_s\sim1/(2\alpha\log n)$
+and $1/s=o(1/\log n)$. This challenger strictly beats the caterpillar.
+Hence $W_{\rm last}\sim n\log n/(2c)$.
+
+Now put $W=W_{\rm last}$ and take any terminal challenger. Its tie gives
+\begin{equation}\label{eq:terminal-equality}
+ 1-\frac{c}{\log(s+1)}
+       =(1-1/s)(1-\delta_s)\frac{E_m}{E_s}.
+\end{equation}
+On a bounded subsequence of $s$, $\delta_s\to0$ and $E_m/E_s\to1$, so
+the equality would imply $\log(s+1)=cs$ along a constant subsequence,
+contradicting $s\ge2$. Thus $s\to\infty$. Since $E_m/E_s\ge1$,
+$c/\log(s+1)\le1/s+\delta_s$. Multiplying by $\log(s+1)$ and using
+the first-order scale of $W$ proves
+$(1-s/n)\log(s+1)/\log n\to1$. Both factors are at most one.
+Therefore $s=o(n)$ and $s=n^{1-o(1)}$.
+
+Extend $T_s$ in \eqref{eq:challenger} to real $x>1$.
+At a terminal competitor $T_s\ge T_{s\pm1}$, with both neighbors feasible
+for large $n$. The mean value theorem on the two intervals and continuity
+of the derivative yield $\xi\in(s-1,s+1)$ with $(\log T)'(\xi)=0$.
+For $x=\xi$, this says
+\[
+ \frac{a'(x)}{a(x)}+\frac{1+\log(W+x)}{H(x,W)}
+       -\frac1{x-1}-\frac1{2W+x}=0 .
+\]
+As $0\le g(x)-E_x\le x/(2W)$ by integrating $g'(t)\le1/W$,
+the difference $g(x)/H(x,W)-1/x$ is $O(1/[W(1+\log W)])=o(1/W)$.
+Also $1/(x-1)-1/x=O(x^{-2})=o(1/W)$ and $x=o(W)$. We conclude
+\[
+ \frac{c}{a(x)(x+1)\log^2(x+1)}\sim\frac1{2W},
+ \qquad s\sim\frac{n}{\log n}.
+\]
+This applies to every choice of a tied head, including the departing
+phase. Strict crossing forces any earlier winner to be at least as large
+as this departing head; after the threshold only the two-leaf head wins.
+The assertion on fixed head sizes follows.
+
+Finally set $L=\log n$ and $\ell=\log(s+1)=L-\log L+o(1)$.
+A Taylor expansion of $\log(1+u/W)$ under the defining integral gives,
+uniformly for $1\le x\le m$,
+\[
+ E_x=1+\log W+\frac{x}{2W}+O(n^2/W^2).
+\]
+Using the first-order estimate for $W$ and $s=o(n)$ yields
+$E_m/E_s=1+c/L^2+o(L^{-2})$. In \eqref{eq:terminal-equality},
+$1/s=o(L^{-2})$ and $\delta_s=O(1/L)$. Hence
+$\delta_s=c/\ell+c/L^2+o(L^{-2})$ and
+$1/\delta_s=(\ell-1+o(1))/c$. Since $s/n\sim1/L$,
+\[
+ (2W+n)/n=(1-s/n)/\delta_s=(\ell-2+o(1))/c ,
+\]
+which gives the stated additive $o(n)$ remainder.
+\end{proof}

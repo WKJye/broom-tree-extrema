@@ -1,0 +1,309 @@
+Broom.unordered_conjecture_five_paper (w : ℝ) (hw : 0 < w) (t : Broom.UnorderedTree) (ht : 2 ≤ t.leaves)
+  (hmin : ∀ (u : Broom.UnorderedTree), u.leaves = t.leaves → t.paperJ w ≤ u.paperJ w) : t.IsBroom
+'Broom.unordered_conjecture_five_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Broom.unordered_conjecture_five_paper_exists (n : ℕ) (hn : 2 ≤ n) (w : ℝ) (hw : 0 < w) :
+  ∃ t, t.leaves = n ∧ t.IsBroom ∧ ∀ (u : Broom.UnorderedTree), u.leaves = n → t.paperJ w ≤ u.paperJ w
+'Broom.unordered_conjecture_five_paper_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Broom.HeadSize.paper_half_head_of_minimum {n k : ℕ} (hk : 2 ≤ k) (_hkn : k ≤ n)
+  (hmin : ∀ (j : ℕ), 2 ≤ j → j ≤ n → Broom.HeadSize.paperBroomIndex n k ≤ Broom.HeadSize.paperBroomIndex n j) :
+  n ≤ 2 * k
+'Broom.HeadSize.paper_half_head_of_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Broom.HeadSize.paper_optima_monotone {m n i j : ℕ} (hmn : m < n) (hi : Broom.HeadSize.IsPaperOptimalHead m i)
+  (hj : Broom.HeadSize.IsPaperOptimalHead n j) : i ≤ j
+'Broom.HeadSize.paper_optima_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Broom.HeadSize.paper_optimum_existsUnique {n : ℕ} (hn : 2 ≤ n) : ∃! k, Broom.HeadSize.IsPaperOptimalHead n k
+'Broom.HeadSize.paper_optimum_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Research.EqualUnique.unordered_unique {n : ℕ} (hn : 2 ≤ n) {w : ℝ} (hw : 0 < w) :
+  ∃! t, t.leaves = n ∧ ∀ (u : Broom.UnorderedTree), u.leaves = n → t.paperJ w ≤ u.paperJ w
+'Research.EqualUnique.unordered_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBroom.nodeScore_sorted_optimal {k t : ℕ} (hk : 2 ≤ k) {weights others : List WeightedBroom.Weight}
+  (hn : weights.length = t + k) (perm : others.Perm weights) :
+  WeightedBroom.nodeNum t (List.insertionSort (fun x1 x2 => x1 ≤ x2) weights) /
+      WeightedBroom.den t (List.insertionSort (fun x1 x2 => x1 ≤ x2) weights) ≤
+    WeightedBroom.nodeNum t others / WeightedBroom.den t others
+'WeightedBroom.nodeScore_sorted_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBroom.strict_swap_score {a b : WeightedBroom.Weight} (hba : b < a) (p l : List WeightedBroom.Weight) {k t : ℕ}
+  (hk : 2 ≤ k) (ht : p.length < t) (hlen : (p ++ a :: b :: l).length = t + k) :
+  WeightedBroom.score k t (p ++ b :: a :: l) < WeightedBroom.score k t (p ++ a :: b :: l)
+'WeightedBroom.strict_swap_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBroom.star_beaten_by_sorted_caterpillar {l : List WeightedBroom.Weight} {t : ℕ} (hn : l.length = t + 2)
+  (ht : 0 < t) :
+  WeightedBroom.nodeNum t (List.insertionSort (fun x1 x2 => x1 ≤ x2) l) /
+      WeightedBroom.den t (List.insertionSort (fun x1 x2 => x1 ≤ x2) l) <
+    WeightedBroom.nodeNum 0 l / WeightedBroom.den 0 l
+'WeightedBroom.star_beaten_by_sorted_caterpillar' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBroom.Marked.equal_weight_global (t : WeightedBroom.Marked.Tree) (ht : 2 ≤ t.leaves)
+  (best :
+    ∀ (u : WeightedBroom.Marked.Tree),
+      u.leaves = t.leaves → WeightedBroom.Marked.Tree.J 1 t ≤ WeightedBroom.Marked.Tree.J 1 u) :
+  t.erase.IsBroom
+'WeightedBroom.Marked.equal_weight_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBroom.Marked.every_global_minimum {w : ℝ} (hw : 1 < w) (t : WeightedBroom.Marked.Tree) (hn : 2 ≤ t.leaves)
+  (best :
+    ∀ (u : WeightedBroom.Marked.Tree),
+      u.leaves = t.leaves → WeightedBroom.Marked.Tree.J w t ≤ WeightedBroom.Marked.Tree.J w u) :
+  t.deepBroom
+'WeightedBroom.Marked.every_global_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBroom.Marked.global_minimum_exists {w : ℝ} (hw : 1 < w) (n : ℕ) (hn : 2 ≤ n) :
+  ∃ t,
+    t.leaves = n ∧
+      t.deepBroom ∧
+        ∀ (u : WeightedBroom.Marked.Tree),
+          u.leaves = n → WeightedBroom.Marked.Tree.J w t ≤ WeightedBroom.Marked.Tree.J w u
+'WeightedBroom.Marked.global_minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBroom.Marked.canonical_score (w : WeightedBroom.Weight) (t k : ℕ) :
+  Real.log 2 * WeightedBroom.Marked.Tree.J (↑w) (WeightedBroom.Marked.canonical t k) =
+    HeavyMono.score ↑(t + (k + 1)) ↑(k + 1) ↑w
+'WeightedBroom.Marked.canonical_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBroom.Marked.head_wins_iff {m s : ℕ} (hs : 1 ≤ s) (hm : s ≤ m) {w : ℝ} (hw : 1 < w) :
+  HeavyJump.wins m s w ↔
+    ∃ t k,
+      k + 1 = s ∧
+        (WeightedBroom.Marked.canonical t k).leaves = m + 1 ∧
+          ∀ (u : WeightedBroom.Marked.Tree),
+            u.leaves = m + 1 →
+              WeightedBroom.Marked.Tree.J w (WeightedBroom.Marked.canonical t k) ≤ WeightedBroom.Marked.Tree.J w u
+'WeightedBroom.Marked.head_wins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBroom.Marked.head_global_all_weights {m s : ℕ} (hs : 1 ≤ s) (hm : s ≤ m) {w : ℝ} (hw : 1 ≤ w) :
+  HeavyJump.wins m s w ↔
+    ∀ (u : WeightedBroom.Marked.Tree),
+      u.leaves = m + 1 →
+        WeightedBroom.Marked.Tree.J w (WeightedBroom.Marked.canonical (m - s) (s - 1)) ≤ WeightedBroom.Marked.Tree.J w u
+'WeightedBroom.Marked.head_global_all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyMono.pair_crossing {m t s w v : ℝ} (ht : 1 ≤ t) (hs : t + 1 ≤ s) (hm : s ≤ m) (hw : 1 ≤ w) (hwv : w < v)
+  (hshort : HeavyMono.score m t w ≤ HeavyMono.score m s w) : HeavyMono.score m t v < HeavyMono.score m s v
+'HeavyMono.pair_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyMono.optimal_head_antitone {m t s : ℕ} {w v : ℝ} (ht : 1 ≤ t) (htm : t ≤ m) (hs : 1 ≤ s) (hsm : s ≤ m) (hw : 1 ≤ w)
+  (hwv : w < v) (htBest : ∀ (j : ℕ), 1 ≤ j → j ≤ m → HeavyMono.score (↑m) (↑t) w ≤ HeavyMono.score (↑m) (↑j) w)
+  (hsBest : ∀ (j : ℕ), 1 ≤ j → j ≤ m → HeavyMono.score (↑m) (↑s) v ≤ HeavyMono.score (↑m) (↑j) v) : s ≤ t
+'HeavyMono.optimal_head_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.winners_adjacent {m p j : ℕ} {w : ℝ} (hw : 1 ≤ w) (hp : HeavyJump.wins m p w) (hj : HeavyJump.wins m j w)
+  (hp₂ : 2 ≤ p) (hpj : p ≤ j) : j ≤ p + 1
+'HeavyJump.winners_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.jump_iff_twenty_five (m : ℕ) : HeavyJump.hasJump m ↔ 25 ≤ m + 1
+'HeavyJump.jump_iff_twenty_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.no_switch_at_most_four {m : ℕ} (hm : 1 ≤ m) (hsmall : m + 1 ≤ 4) {w : ℝ} (hw : 1 ≤ w) {s : ℕ} (hs : 2 ≤ s)
+  (hsm : s ≤ m) : HeavyJump.broomScore m 1 w < HeavyJump.broomScore m s w
+'HeavyJump.no_switch_at_most_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.terminal_three_small {m : ℕ} (hm : 5 ≤ m + 1) (hu : m + 1 ≤ 24) :
+  ∃ w, 1 < w ∧ HeavyJump.wins m 1 w ∧ HeavyJump.wins m 2 w
+'HeavyJump.terminal_three_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.never_three_leaf {m : ℕ} (hn : 25 ≤ m + 1) {v : ℝ} (hv : 1 ≤ v) : ¬HeavyJump.wins m 2 v
+'HeavyJump.never_three_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.unique_terminal_weight {m p q : ℕ} {u v : ℝ} (hu : 1 ≤ u) (hv : 1 ≤ v) (hp : 2 ≤ p) (hq : 2 ≤ q)
+  (h1u : HeavyJump.wins m 1 u) (hpu : HeavyJump.wins m p u) (h1v : HeavyJump.wins m 1 v) (hqv : HeavyJump.wins m q v) :
+  u = v
+'HeavyJump.unique_terminal_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.actual_jump_iff_twenty_five (m : ℕ) : (∃ w i j, j + 2 ≤ i ∧ HeavyJump.twoSided m i j w) ↔ 25 ≤ m + 1
+'HeavyJump.actual_jump_iff_twenty_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.unique_actual_jump {m : ℕ} (hm : 25 ≤ m + 1) : ∃! w, ∃ i j, j + 2 ≤ i ∧ HeavyJump.twoSided m i j w
+'HeavyJump.unique_actual_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.phase_departure_nondecreasing {m M i j : ℕ} (hm : 4 ≤ m) (lt : m < M)
+  (h : HeavyJump.twoSided m i 1 (HeavyJump.last m)) (g : HeavyJump.twoSided M j 1 (HeavyJump.last M)) : i ≤ j
+'HeavyJump.phase_departure_nondecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.first_transition_exact {m : ℕ} (hm : 4 ≤ m) :
+  IsLeast {w | ∃ j, HeavyJump.initialRoot m j w} (HeavyMono.First.firstWeight m) ∧
+    1 < HeavyMono.First.firstWeight m ∧
+      (∀ (w : ℝ),
+          1 ≤ w →
+            w < HeavyMono.First.firstWeight m →
+              ∀ (j : ℕ),
+                1 ≤ j →
+                  j ≤ m →
+                    j ≠ HeavyMono.First.optimal m 1 →
+                      HeavyJump.broomScore m (HeavyMono.First.optimal m 1) w < HeavyJump.broomScore m j w) ∧
+        (HeavyJump.wins m (HeavyMono.First.optimal m 1) (HeavyMono.First.firstWeight m) ∧
+            ∃ j < HeavyMono.First.optimal m 1, HeavyJump.wins m j (HeavyMono.First.firstWeight m)) ∧
+          HeavyMono.First.lost m = Set.Ioi (HeavyMono.First.firstWeight m)
+'HeavyJump.first_transition_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.last_greatest_root {m : ℕ} (hm : 4 ≤ m) : IsGreatest (HeavyJump.rootSet m) (HeavyJump.last m)
+'HeavyJump.last_greatest_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.root_exists_unique {m s : ℕ} (hs : 2 ≤ s) (hsm : s ≤ m)
+  (h : HeavyJump.broomScore m s 1 < HeavyJump.broomScore m 1 1) :
+  ∃! w, 1 < w ∧ HeavyJump.broomScore m 1 w = HeavyJump.broomScore m s w
+'HeavyJump.root_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.last_max_pair {m : ℕ} (hm : 4 ≤ m) : IsGreatest (HeavyJump.pairEnd m '' Set.Icc 2 m) (HeavyJump.last m)
+'HeavyJump.last_max_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.finite_criterion_sufficient {m s : ℕ} {w v : ℝ} (hs : 2 ≤ s) (hsm : s ≤ m) (hw : Real.exp 1 * (↑m + 1) ≤ w)
+  (crit : HeavyJump.finiteCriterion m w < Real.log 2) (hv : w ≤ v) :
+  HeavyJump.broomScore m 1 v < HeavyJump.broomScore m s v
+'HeavyJump.finite_criterion_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.finite_last_three {m : ℕ} (hm : 4 ≤ m) : HeavyJump.last m < 3 * (↑m + 1) * (1 + Real.log (↑m + 1))
+'HeavyJump.finite_last_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.last_strict {m M : ℕ} (hm : 4 ≤ m) (hM : m < M) : HeavyJump.last m < HeavyJump.last M
+'HeavyJump.last_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.last_head_nondecreasing {m M s t : ℕ} (hm : 4 ≤ m) (hM : m < M) (hs : 2 ≤ s) (ht : 2 ≤ t)
+  (hb : HeavyJump.wins m s (HeavyJump.last m)) (hb' : HeavyJump.wins M t (HeavyJump.last M)) : s ≤ t
+'HeavyJump.last_head_nondecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.criterion_decreases {m : ℕ} (hm : 1 ≤ m) :
+  StrictAntiOn (HeavyJump.finiteCriterion m) (Set.Ici (Real.exp 1 * (↑m + 1)))
+'HeavyJump.criterion_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyMono.First.handle_asymptotic {s : ℕ → ℕ} {w : ℕ → ℝ} {v : ℝ} (hv : 0 ≤ v)
+  (hw : Filter.Tendsto (fun n => w n / ↑n) Filter.atTop (nhds v))
+  (valid : ∀ᶠ (n : ℕ) in Filter.atTop, 1 ≤ w n ∧ HeavyMono.First.Best n (s n) (w n)) :
+  Filter.Tendsto (fun n => (↑n - ↑(s n)) * √(Real.log ↑n) / ↑n) Filter.atTop (nhds √(2 * (1 + v) * Real.log 2))
+'HeavyMono.First.handle_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyMono.First.first_sublinear : Filter.Tendsto (fun n => HeavyMono.First.firstWeight n / ↑n) Filter.atTop (nhds 0)
+'HeavyMono.First.first_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyMono.First.adjacent_first :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    HeavyMono.First.other n + 1 = HeavyMono.First.init n ∧
+      HeavyMono.First.delta (↑n) (HeavyMono.First.jinit n) (HeavyMono.First.firstWeight n) = 0
+'HeavyMono.First.adjacent_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyMono.First.first_fine_equivalence :
+  HeavyMono.First.Lim
+    (fun n => (HeavyMono.First.firstWeight n - 1) / (HeavyMono.First.initGap n * ↑n ^ 2 / HeavyMono.First.L ↑n)) 1
+'HeavyMono.First.first_fine_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyMono.First.first_sharp_upper :
+  ∃ b,
+    HeavyMono.First.Lim b 1 ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        (HeavyMono.First.firstWeight n - 1) * HeavyMono.First.alpha0 / HeavyMono.First.z ↑n ≤ b n
+'HeavyMono.First.first_sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyMono.First.first_cluster_total :
+  {x |
+      MapClusterPt x Filter.atTop fun n =>
+        (HeavyMono.First.firstWeight n - 1) / √(Real.log (↑n + 1) / (2 * Real.log 2))} =
+    Set.Icc 0 1
+'HeavyMono.First.first_cluster_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyMono.First.first_right_unique :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    HeavyMono.First.other n + 1 = HeavyMono.First.init n ∧
+      ∃ ε > 0,
+        ∀ w ∈ Set.Ioo (HeavyMono.First.firstWeight n) (HeavyMono.First.firstWeight n + ε),
+          ∀ (j : ℕ), HeavyMono.First.Best n j w ↔ j = HeavyMono.First.other n
+'HeavyMono.First.first_right_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.last_sharp :
+  Filter.Tendsto (fun m => HeavyJump.last m / ((↑m + 1) * Real.log (↑m + 1))) Filter.atTop (nhds (1 / (2 * Real.log 2)))
+'HeavyJump.last_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.last_head_sharp {s : ℕ → ℕ} (hs : HeavyJump.terminalChoice s) :
+  Filter.Tendsto (fun m => ↑(s m) * HeavyJump.nLog m / HeavyJump.nVal m) Filter.atTop (nhds 1)
+'HeavyJump.last_head_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.last_second_order :
+  Filter.Tendsto
+    (fun m =>
+      2 * Real.log 2 * HeavyJump.last m / HeavyJump.nVal m -
+        (HeavyJump.nLog m - Real.log (HeavyJump.nLog m) - 2 - Real.log 2))
+    Filter.atTop (nhds 0)
+'HeavyJump.last_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyJump.fixed_head_eventually_absent (s : ℕ) (hp : 2 ≤ s) :
+  ∀ᶠ (m : ℕ) in Filter.atTop, ∀ (w : ℝ), 1 ≤ w → ¬HeavyJump.wins m s w
+'HeavyJump.fixed_head_eventually_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+BroomPhase.last24 :
+  197491822664603 / 8796093022208 < HeavyJump.last 23 ∧
+    HeavyJump.last 23 < 789967290660459 / 35184372088832 ∧
+      ∀ (j : ℕ), HeavyJump.wins 23 j (HeavyJump.last 23) ↔ j = 1 ∨ j = 2
+'BroomPhase.last24' depends on axioms: [propext, Classical.choice, Quot.sound]
+BroomPhase.last25 :
+  415929849024775 / 17592186044416 < HeavyJump.last 24 ∧
+    HeavyJump.last 24 < 831859698051597 / 35184372088832 ∧
+      ∀ (j : ℕ), HeavyJump.wins 24 j (HeavyJump.last 24) ↔ j = 1 ∨ j = 3
+'BroomPhase.last25' depends on axioms: [propext, Classical.choice, Quot.sound]
+BroomPhase.omega_unique :
+  ∃ w ∈ Set.Ioo (22733710878 / 1000000000) (22733710879 / 1000000000),
+    HeavyJump.T 2 w = HeavyJump.T 3 w ∧ ∀ (v : ℝ), 1 ≤ v → HeavyJump.T 2 v = HeavyJump.T 3 v → v = w
+'BroomPhase.omega_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+BroomPhase.first1000_bracket : BroomPhase.first1000.atSwitch (HeavyMono.First.firstWeight 999)
+'BroomPhase.first1000_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+BroomPhase.first10000_bracket : BroomPhase.first10000.atSwitch (HeavyMono.First.firstWeight 9999)
+'BroomPhase.first10000_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+BroomPhase.last1000_bracket : BroomPhase.last1000.atSwitch (HeavyJump.last 999)
+'BroomPhase.last1000_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+BroomPhase.last10000_bracket : BroomPhase.last10000.atSwitch (HeavyJump.last 9999)
+'BroomPhase.last10000_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+BroomPhase.complete_table {g : BroomPhase.Bundle} (hg : g ∈ BroomPhase.book) :
+  (∀ r ∈ g.rows, r.atSwitch r.time) ∧
+    (∀ (w : ℝ), 1 ≤ w → (BroomPhase.transition (g.leaves - 1) w ↔ ∃ r ∈ g.rows, w = r.time)) ∧
+      ∀ (w : ℝ), 1 ≤ w → {j | HeavyJump.wins (g.leaves - 1) j w} = BroomPhase.selected g.initial w g.rows
+'BroomPhase.complete_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+BroomPhase.leaf_counts : List.map BroomPhase.Bundle.leaves BroomPhase.book = List.range' 2 127
+'BroomPhase.leaf_counts' does not depend on any axioms
+BroomPhase.transitions_counted : (List.flatMap BroomPhase.Bundle.rows BroomPhase.book).length = 3424
+'BroomPhase.transitions_counted' does not depend on any axioms
+ExtensionExtrema.Exchange.Tree.flatten_or_split (r : ℝ) (o i rest : List ExtensionExtrema.Exchange.Tree)
+  (m : ExtensionExtrema.Exchange.Tree) (ho : 2 ≤ o.length) (hi : 2 ≤ i.length) (perm : (o ++ i).Perm (m :: rest))
+  (hmin : ∀ t ∈ o ++ i, m.mass ≤ t.mass) :
+  let old := ExtensionExtrema.Exchange.Tree.join (ExtensionExtrema.Exchange.Tree.join i :: o);
+  ExtensionExtrema.Exchange.Tree.sameBetter r (ExtensionExtrema.Exchange.Tree.join (o ++ i)) old ∨
+    ExtensionExtrema.Exchange.Tree.sameBetter r
+      (ExtensionExtrema.Exchange.Tree.join [m, ExtensionExtrema.Exchange.Tree.join rest]) old
+'ExtensionExtrema.Exchange.Tree.flatten_or_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.Exchange.Tree.improvement_of_not_broom {r : ℝ} (hr : 0 < r) (t : ExtensionExtrema.Exchange.Tree)
+  (ht : ¬t.BroomShape) : ∃ u, ExtensionExtrema.Exchange.Tree.sameBetter r u t
+'ExtensionExtrema.Exchange.Tree.improvement_of_not_broom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.Exchange.Tree.every_minimum_is_broom (t : ExtensionExtrema.Exchange.Tree)
+  (hmin : ∀ (u : ExtensionExtrema.Exchange.Tree), u.leaves = t.leaves → t.score ≤ u.score) : t.BroomShape
+'ExtensionExtrema.Exchange.Tree.every_minimum_is_broom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.Exchange.Tree.every_minimum_is_ordered_broom (t : ExtensionExtrema.Exchange.Tree)
+  (hmin : ∀ (u : ExtensionExtrema.Exchange.Tree), u.leaves = t.leaves → t.score ≤ u.score) : t.OrderedBroom
+'ExtensionExtrema.Exchange.Tree.every_minimum_is_ordered_broom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExtensionExtrema.Exchange.Tree.finite_fiber (t : ExtensionExtrema.Exchange.Tree) : {u | u.leaves = t.leaves}.Finite
+'ExtensionExtrema.Exchange.Tree.finite_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.Exchange.Tree.exists_ordered_minimum (t : ExtensionExtrema.Exchange.Tree) :
+  ∃ b,
+    b.leaves = t.leaves ∧
+      b.OrderedBroom ∧ ∀ (u : ExtensionExtrema.Exchange.Tree), u.leaves = t.leaves → b.score ≤ u.score
+'ExtensionExtrema.Exchange.Tree.exists_ordered_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.Exchange.Tree.minimum_iff_ordered_competitors (t : ExtensionExtrema.Exchange.Tree) :
+  (∀ (u : ExtensionExtrema.Exchange.Tree), u.leaves = t.leaves → t.score ≤ u.score) ↔
+    t.OrderedBroom ∧ ∀ (b : ExtensionExtrema.Exchange.Tree), b.leaves = t.leaves → b.OrderedBroom → t.score ≤ b.score
+'ExtensionExtrema.Exchange.Tree.minimum_iff_ordered_competitors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExtensionExtrema.HeavyLimit.exact_numerator (l : List WeightedBroom.Weight) {t : ℕ} (ht : t ≤ l.length)
+  (W : WeightedBroom.Weight) :
+  WeightedBroom.num (ExtensionExtrema.HeavyLimit.arity l t) t (l ++ [W]) =
+    ExtensionExtrema.HeavyLimit.L l t * Real.log ↑W + ExtensionExtrema.HeavyLimit.C l t +
+      ((ExtensionExtrema.HeavyLimit.err (↑W) (WeightedBroom.mass l) -
+            ExtensionExtrema.HeavyLimit.err (↑W) (WeightedBroom.mass (List.drop t l))) /
+          Real.log 2 +
+        ExtensionExtrema.HeavyLimit.err (↑W) (WeightedBroom.mass (List.drop t l)) /
+          Real.log ↑(ExtensionExtrema.HeavyLimit.arity l t))
+'ExtensionExtrema.HeavyLimit.exact_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.HeavyLimit.meanDepth_strict (l : List WeightedBroom.Weight) {i j : ℕ} (hij : i < j)
+  (hj : j ≤ l.length) : ExtensionExtrema.HeavyLimit.meanDepth l j < ExtensionExtrema.HeavyLimit.meanDepth l i
+'ExtensionExtrema.HeavyLimit.meanDepth_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.HeavyLimit.key_eventual (l : List WeightedBroom.Weight) {i j : Fin l.length}
+  (h : ExtensionExtrema.HeavyLimit.key l i < ExtensionExtrema.HeavyLimit.key l j) :
+  ∀ᶠ (W : ℝ) in Filter.atTop,
+    (ExtensionExtrema.HeavyLimit.candidate l i).value W < (ExtensionExtrema.HeavyLimit.candidate l j).value W
+'ExtensionExtrema.HeavyLimit.key_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.HeavyLimit.global_heavy_limit (l : List WeightedBroom.Weight) (hl : l ≠ [])
+  (hs : List.Sorted (fun x1 x2 => x1 ≤ x2) l) :
+  ∃ i,
+    (∀ (j : Fin l.length), i ≠ j → ExtensionExtrema.HeavyLimit.key l i < ExtensionExtrema.HeavyLimit.key l j) ∧
+      ∃ W₀,
+        ∀ (W : WeightedBroom.Weight),
+          W₀ < ↑W →
+            let L := l ++ [W];
+            let b := ExtensionExtrema.HeavyLimit.build (↑i) L;
+            b.leaves = ExtensionExtrema.HeavyLimit.inventory L ∧
+              (∀ (t : ExtensionExtrema.Exchange.Tree),
+                  t.leaves = ExtensionExtrema.HeavyLimit.inventory L → b.score ≤ t.score) ∧
+                ∀ (t : ExtensionExtrema.Exchange.Tree),
+                  t.leaves = ExtensionExtrema.HeavyLimit.inventory L →
+                    (∀ (u : ExtensionExtrema.Exchange.Tree), u.leaves = t.leaves → t.score ≤ u.score) →
+                      t.OrderedBroom ∧ ExtensionExtrema.HeavyLimit.headLength t = ExtensionExtrema.HeavyLimit.arity l ↑i
+'ExtensionExtrema.HeavyLimit.global_heavy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.Four.four_leaf_separation (s : ExtensionExtrema.Four.Sample) (shape : ExtensionExtrema.Four.Shape)
+  (i j k l : Fin 4) (hp : [i, j, k, l].Nodup) :
+  let value :=
+    ExtensionExtrema.Four.score
+      (ExtensionExtrema.Four.nodes shape (ExtensionExtrema.Four.weight s i) (ExtensionExtrema.Four.weight s j)
+        (ExtensionExtrema.Four.weight s k) (ExtensionExtrema.Four.weight s l));
+  (ExtensionExtrema.Four.isWinner s shape i j → value < ↑(ExtensionExtrema.Four.threshold s)) ∧
+    (¬ExtensionExtrema.Four.isWinner s shape i j → ↑(ExtensionExtrema.Four.threshold s) < value)
+'ExtensionExtrema.Four.four_leaf_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.Huffman.maximum_iff_minimum_binary_depth (t : ExtensionExtrema.Exchange.Tree)
+  (low : ExtensionExtrema.Huffman.leafEntropy t ≤ 1 - Real.log 2 / Real.log 3) :
+  (∀ (u : ExtensionExtrema.Exchange.Tree), u.leaves = t.leaves → u.score ≤ t.score) ↔
+    ExtensionExtrema.Huffman.IsBinary t ∧
+      ∀ (b : ExtensionExtrema.Exchange.Tree), b.leaves = t.leaves → ExtensionExtrema.Huffman.IsBinary b → t.den ≤ b.den
+'ExtensionExtrema.Huffman.maximum_iff_minimum_binary_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtensionExtrema.Huffman.greedy_globally_maximizes {w : List WeightedBroom.Weight} {u : ExtensionExtrema.Exchange.Tree}
+  (g : ExtensionExtrema.Huffman.Greedy (List.map ExtensionExtrema.Exchange.Tree.leaf w) u)
+  (low : ExtensionExtrema.Huffman.leafEntropy u ≤ 1 - Real.log 2 / Real.log 3) (t : ExtensionExtrema.Exchange.Tree) :
+  t.leaves = u.leaves → t.score ≤ u.score
+'ExtensionExtrema.Huffman.greedy_globally_maximizes' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,88 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,graphicx,booktabs}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.6in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Global Broom Minimizers and Phase Transitions of a Weighted Tree Balance Index},pdfauthor={KJye Wang},pdfsubject={Preprint --- Version 0.1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\title[Global broom minimizers and phase transitions]{Global Broom Minimizers and Phase Transitions of a Weighted Tree Balance Index}
+% Retain the author's chosen capitalization in the title-page byline.
+\makeatletter
+\let\preprintsetauthors\@setauthors
+\renewcommand{\@setauthors}{\begingroup\let\MakeUppercase\@firstofone\preprintsetauthors\endgroup}
+\makeatother
+\author{KJye Wang}
+\date{Preprint --- Version 0.1\quad\textnormal{\textbullet}\quad December 2, 2026}
+\keywords{Rooted tree, tree balance index, weighted leaves, broom tree, extremal tree, phase transition}
+\begin{document}
+\begin{abstract}
+We determine every minimizer of the entropy-based tree balance index
+$J^1$ among rooted trees with prescribed positive leaf weights, zero
+internal weights and no unary vertices. Every minimizer is a broom.
+Its heaviest leaves occupy the terminal star and the remaining weights
+increase weakly along the binary handle. This extends the equal-weight broom theorem of Schubr and reduces global
+optimization to sorting and a linear scan. If one leaf has
+weight $W\ge1$ and the others have weight one, the optimal head shrinks
+monotonically with $W$. No switch occurs through four leaves, only
+adjacent switches occur from five to 24 leaves, and for each $n\ge25$
+there is exactly one nonadjacent switch, into the binary caterpillar.
+The first threshold, after subtracting one and dividing by
+$\sqrt{\log n/(2\log 2)}$, has cluster set $[0,1]$. We give a
+second-order expansion for the last threshold, where the departing
+head has size asymptotic to $n/\log n$. For unequal background weights the head can
+reverse direction repeatedly, although it stabilizes according to an
+explicit lexicographic criterion.
+\end{abstract}
+\maketitle
+\input{sections/introduction}
+\begin{figure}[tb]
+\centering\includegraphics[width=.94\linewidth]{figures/broom.pdf}
+\caption{The minimizing broom for the leaf weights shown. Each handle vertex
+has one leaf child. The four largest masses are siblings at the head.}
+\label{fig:broom}
+\end{figure}
+\input{sections/global}
+\input{sections/equal}
+\input{sections/phase}
+\begin{figure}[tb]
+\centering\includegraphics[width=.96\linewidth]{figures/phase-diagram.pdf}
+\caption{The optimal head size in the single-heavy model. Each horizontal band gives the winning head size for an integer leaf count, from 2 to 128. The dark boundary marks the final switch to head two. Beyond the plotted weights that head remains optimal.}
+\label{fig:phase-diagram}
+\end{figure}
+\begin{figure}[tb]
+\centering\includegraphics[width=.96\linewidth]{figures/boundary.pdf}
+\caption{The final switches at 24 and 25 leaves. Dots indicate tied winners.
+The three-leaf phase at $n=24$ lies between $W\approx22.414840345$ and
+$22.452220795$. At $n=25$ the optimum moves directly from four to two.}
+\label{fig:boundary}
+\end{figure}
+\input{sections/asymptotics}
+\begin{figure}[tb]
+\centering\includegraphics[width=.96\linewidth]{figures/thresholds.pdf}
+\caption{First threshold $(W_{\rm first}-1)/\sqrt{\log n/(2\log 2)}$
+(left) and residual $2(\log 2)W_{\rm last}/n-\log n+\log\log n+2+\log 2$
+(right). Shading denotes the limiting cluster set. The residual tends to zero.
+Triangles at 1,000 and 10,000 leaves use endpoint certificates.}
+\label{fig:thresholds}
+\end{figure}
+\input{sections/heterogeneous}
+\begin{figure}[tb]
+\centering\includegraphics[width=.96\linewidth]{figures/heterogeneous.pdf}
+\caption{Signed percentage difference between the three- and two-leaf head
+scores on background $(2,4,20)$. Lower and higher weights are shown
+separately so that the successive reversals are visible. The four marked
+weights have strict rational certificates.}
+\label{fig:heterogeneous}
+\end{figure}
+\input{sections/computation}
+\input{sections/discussion}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

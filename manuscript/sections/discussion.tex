@@ -1,0 +1,46 @@
+\section{Formal verification and reproducibility}
+The accompanying Lean project represents a general tree by a leaf with a
+positive real weight or a branch with two distinguished children and a
+finite list of further children. The replacement theorem acts on these
+trees with their actual leaf inventories. A finite-fiber theorem supplies
+attainment; forgetting sibling order gives the unordered classification.
+The equal-weight uniqueness theorem also works directly with the quotient
+by rooted isomorphism. In the single-heavy development the score equals
+$(\log2)J$, the ordinary-leaf count is $m=n-1$, and the ordinary head
+count is $s=k-1$. The bridge to optimal marked trees holds at $W=1$ as
+well, when the marking does not affect the score.
+
+The repository provides the Lean declarations corresponding to each main
+result, its source proof, the pinned project, and the scripts to regenerate
+the rational tables and the figures. Several statements involve short written
+steps. These include the operation count for the sorting algorithm, the
+realization of a prescribed multiset by a star, and the identification of the
+five explicit four-leaf topologies in the formal counterexample with all
+four-leaf shapes. The equal-weight large-$n$ result of
+\cite[Prop.~6]{manojlovic2025} is cited in its original scope.
+The public version is available at
+\url{https://github.com/WKJye/broom-tree-extrema}.
+
+\section{Discussion}
+The local replacements apply to arbitrary blocks of positive mass.
+Consequently the optimal topology has a single branching path whatever
+the distribution of weights. The dependence on the weights survives in
+the length of this path. Even with only one free parameter it ranges
+from a lattice effect at the first switch to a jump of order $n/\log n$
+at the last. The four-leaf example shows that monotonicity can fail when the fixed
+background weights differ. Figure~\ref{fig:thresholds} illustrates how
+the first and last thresholds behave at finite leaf counts.
+
+A finite question concerns the last tie. For general $n$ the proof
+allows two adjacent noncaterpillar heads to tie simultaneously with the
+caterpillar. The complete small-$n$ diagrams exhibit only two-way ties.
+Another question concerns certified computation for arbitrary rational
+inputs: the operation count with exact real comparisons leaves open how
+efficiently all exact ties can be recognized in a bit model.
+
+\subsection*{AI use and review status}
+AI assistance was used in the underlying proof exploration, Lean development
+and computational work, and in the preparation of this English manuscript,
+its figures, and the comparison of the mathematical statements with the
+code and original sources. This is a versioned preprint. Independent
+human mathematical review has not been recorded for this version.

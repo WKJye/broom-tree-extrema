@@ -1,0 +1,191 @@
+\section{Global minimizers for prescribed leaf weights}\label{sec:global}
+
+\begin{theorem}[Global broom theorem]\label{thm:global}
+Fix a multiset of $n\ge2$ positive real weights, written
+$w_1\le\cdots\le w_n$. Among rooted trees with these leaf weights, zero
+internal weights and no unary vertices, the minimum of $J$ is attained.
+Every minimizer is a broom. For a given head size $k$, the minimizing
+placements on that broom put $w_1,\ldots,w_{n-k}$ on its handle in this
+order from the root, and the remaining $k$ weights in the head. Write
+$J_k$ for the score of this placement. The complete set of global minimizers
+consists of these sorted brooms for all $k\in\{2,\ldots,n\}$ attaining
+$\min_j J_j$, with arbitrary sibling orders and exchanges of equal weights.
+\end{theorem}
+
+Figure~\ref{fig:broom} shows the sorted placement. Write $h(x)=x\log x$
+and $b_j=1/\log j$. An internal vertex with child
+masses $x_1,\ldots,x_j$ and mass $M=\sum_i x_i$ contributes
+$b_j(h(M)-\sum_i h(x_i))$ to $N$ and $M$ to $D$. A subtree of fixed
+mass can therefore be modified without changing the contributions of its
+ancestors. We use this observation with the additive objective $N-rD$.
+
+\begin{lemma}[Two-level replacement]\label{lem:chord}
+Suppose a vertex of outdegree $p\ge3$ has a child of outdegree $q\ge2$.
+Expose the $p-1$ other child subtrees and the $q$ subtrees below that
+child. For each real $r$, one of the following replacements strictly
+reduces $N-rD$. Attach all exposed subtrees to one vertex, or attach a
+lightest subtree to a binary vertex whose other child carries all the
+remaining exposed subtrees as its children.
+\end{lemma}
+
+\begin{proof}
+Let $m=p+q-1$ be the number of exposed subtrees, which we call blocks.
+Their internal contributions cancel in every comparison. Normalize the
+lightest block mass to $1$. Scaling all masses by the same factor scales
+both the entropy differences and the mass sums by that factor. Let $M$
+be the total block mass, $s$ the total mass of the $q$ deep blocks, and
+put
+\[
+ E=h(M)-\sum_i h(x_i),\quad
+ E_i=h(s)-\sum_{i\text{ deep}}h(x_i),\quad E_o=E-E_i,
+ \qquad g(z)=h(z)-h(z-1).
+\]
+In the original configuration $U$, the flat replacement $F$, and the
+binary replacement $V$, the affected contributions are
+\[
+\begin{array}{c|cc}
+ &N&D\\ \hline
+ U & b_p E_o+b_q E_i & M+s\\
+ F & b_m E & M\\
+ V & b_{m-1}E+(b_2-b_{m-1})g(M) & 2M-1 .
+\end{array}
+\]
+There are at least two shallow blocks, so $0<t=s/(M-1)<1$. The original
+denominator lies on the chord $D_U=(1-t)D_F+tD_V$. It suffices to prove
+that the original numerator lies strictly above it. With
+$c_j=b_j-[(1-t)b_m+tb_{m-1}]$, the difference is
+\begin{equation}\label{eq:chord}
+ \Delta=c_p E_o+c_q E_i-(b_2-b_{m-1})s\,\frac{g(M)}{M-1}.
+\end{equation}
+Both coefficients $c_p,c_q$ are positive since $p,q\le m-1$.
+
+First decrease all shallow masses to $1$, keeping the deep blocks fixed.
+As $M$ decreases, $t$ increases and both coefficients decrease. The
+partial derivative of $E_o$ with respect to a shallow mass $x$ is
+$\log(M/x)>0$, and $E_i$ stays fixed. Also
+$(g(z)/(z-1))'=-\log z/(z-1)^2<0$. Thus the change can only decrease
+$\Delta$. At fixed $s$, concentrating all deep mass in excess of the
+lower bounds into a single block minimizes $E_i$. Indeed, transferring
+mass from a smaller block to a larger one increases their sum of $h$ by
+convexity. All other terms in \eqref{eq:chord} now stay fixed. It suffices
+to treat deep masses $W,1,\ldots,1$, with $W=s-q+1\ge1$.
+
+Next fix $m,W$ and vary $q$ continuously in $[2,m-1]$. We have
+$M=W+m-1$, $p=m-q+1$ and $s=W+q-1$. The original numerator is
+\[
+ U(q)=\frac{h(M)-h(M-p+1)}{\log p}
+       +\frac{h(W+q-1)-h(W)}{\log q}.
+\]
+The first summand is strictly concave in $p$. The factorization, also
+used for integer total mass in \cite[Lemma~3.1]{schubr2026}, is
+\[
+ \left(\int_0^1p^u\,du\right)
+ \left(\int_0^1[1+\log(M-v(p-1))]\,dv\right).
+\]
+The first factor is positive, increasing and strictly concave. The second
+is positive, decreasing and concave since $M-p+1\ge1$. In the second
+derivative of their product all terms are nonpositive and the term from
+the curvature of the first factor is strictly negative. The second
+summand of $U(q)$ is concave in $q$, as seen from the identity
+\[
+ \frac{h(W+q-1)-h(W)}{\log q}
+   =q+\int_1^W\int_0^1\frac{q^u}{q^u+v-1}\,du\,dv.
+\]
+The identity holds at $W=1$ and its derivatives in $W$ agree by the
+substitution $z=q^u$. For $v\ge1$, the map $z\mapsto z/(z+v-1)$ is
+concave and nondecreasing, as is $q\mapsto q^u$ for $0\le u\le1$.
+Hence $U(q)$ is strictly concave. Both replacement numerators stay fixed
+and $t$ is affine in $q$, so $\Delta(q)$ is strictly concave as well.
+At $q=m-1$ the original configuration equals $V$, with $t=1$, giving
+$\Delta(m-1)=0$. It remains to prove $\Delta(2)>0$.
+
+At $q=2$, put $a=m-2\ge2$, so $M=s+a$ and $s=W+1\ge2$. Expanding
+\eqref{eq:chord} gives
+\begin{align}
+ (M-1)\Delta(2)&=(a-1)(b_{m-1}-b_m)E+(b_2-b_{m-1})G_a(s),\label{eq:chord-end}\\
+ G_a(s)&=(s+a-1)g(s)-s g(s+a).\nonumber
+\end{align}
+The function $G_a$ is nondecreasing on $[2,\infty)$. In fact $g$ is
+concave, $g(s+a)-g(s)\le a g'(s)$, and
+\[
+ G'_a(s)\ge (s-1)g'(s)-sg'(s+a)
+ =\int_0^1\left(\frac{s-1}{s-u}-\frac{s}{s+a-u}\right)du\ge0,
+\]
+since the combined numerator is $(a-1)s-a+u\ge0$. For $a\ge3$,
+$G_3(s)\ge G_3(2)=24\log2-10\log5>0$ by $2^{12}>5^5$. The decrease of
+$g(z)/(z-1)$ gives $G_a(s)/(s+a-1)\ge G_3(s)/(s+2)>0$. Both terms of
+\eqref{eq:chord-end} are then positive. For $a=2$, we have
+$E=h(s+2)-h(s-1)$, increasing in $s$. Hence the right-hand side of
+\eqref{eq:chord-end} is smallest at $s=2$. Writing $z=\log3/\log2$,
+its value there is $6z-20+18/z>0$, since
+$6z^2-20z+18=6(z-5/3)^2+4/3$. This establishes the strict chord
+inequality for every admissible choice of blocks. Subtracting the same
+chord of $rD$ shows that at least one of the two replacements is strictly
+better for the complete tree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+There are at most $n-1$ internal vertices because every internal vertex
+has at least two children. Finitely many rooted shapes and placements
+therefore realize a fixed leaf multiset, and the star realizes it. Take
+$r$ to be the minimum of $J$. It is positive since each split with
+positive child masses has strictly positive entropy. The minimizers are
+exactly the trees with $N-rD=0$, and all trees satisfy $N-rD\ge0$.
+By Lemma~\ref{lem:chord} every vertex of outdegree at least three in such a
+tree has only leaf children.
+
+A binary vertex cannot have two internal children either. Let the larger
+child have mass $x$ and the smaller one mass $s\le x$ and outdegree $j$.
+Exchange the former subtree with a child of the latter of mass $y<s$.
+The new denominator exceeds the old by $x-y>0$. The numerator changes by
+\[
+ (b_j-b_2)\{h(s+x-y)-h(s)-h(x)+h(y)\}\le0.
+\]
+The expression in braces equals
+$\int_0^{x-y}(h'(s+v)-h'(y+v))\,dv>0$. Thus $N-rD$ strictly
+decreases, a contradiction. Following the sole internal child at each
+nonterminal internal vertex yields a binary handle ending in a star.
+
+For a broom let $S$ be its total mass, and $H$ the mass of its head of
+size $k$. Put $E=h(S)-\sum_i h(w_i)$ and
+$E_H=h(H)-\sum_{i\text{ in head}}h(w_i)$. The binary terms telescope,
+giving $N=b_2E-(b_2-b_k)E_H$. Exchanging a handle weight $x$ with a
+smaller head weight $y$ increases $E_H$ by
+$h(H+x-y)-h(H)-h(x)+h(y)>0$, by the same integral comparison as $H>y$.
+It strictly increases $D=\sum_i w_i\operatorname{depth}(i)$ and leaves
+$N$ unchanged or decreases it, including when $k=2$. Exchanging an
+inverted pair on the handle preserves $N$ and strictly increases $D$.
+Every placement violating the asserted order thus admits a strict
+improvement. All sorted placements at a fixed $k$ have the same score,
+which proves the assertion including all ties.
+\end{proof}
+
+For computation define $S_a=\sum_{i=a+1}^n w_i$ and
+$E_a=h(S_a)-\sum_{i=a+1}^n h(w_i)$ for $0\le a\le n-2$. If
+$t=n-k$ is the handle length, the telescope and the internal masses give
+\begin{equation}\label{eq:broom-scan}
+ J_k=\frac{b_2 E_0-(b_2-b_k)E_t}{\sum_{a=0}^{t} S_a}.
+\end{equation}
+Suffix sums give $S_a,E_a$ and one further cumulative sum gives all
+denominators. Thus all minimizing head sizes can be returned in $O(n)$
+operations after sorting. With unit-cost arithmetic, logarithms and exact
+real comparisons, the total is $O(n\log n)$ time and $O(n)$ space. A
+finite-precision implementation can certify strict separations by
+enclosing each score and must retain unresolved overlaps.
+
+\begin{corollary}\label{cor:no-star}
+For $n\ge3$ the star is strictly beaten by the sorted binary broom.
+\end{corollary}
+\begin{proof}
+Write $p_i=w_i/S$ and let $H_p$ be their entropy in natural units.
+If $d_i$ are the binary broom depths in increasing order, the scores are
+\[
+ J_{\rm star}=\frac{H_p}{\log n},\qquad
+ J_{\rm binary}=\frac{H_p}{(\log 2)\sum_i p_i d_i}.
+\]
+By rearrangement,
+$\sum_i p_i d_i\ge n^{-1}\sum_i d_i$. The binary tree satisfies
+$\sum_i 2^{-d_i}=1$, by splitting unit mass equally at every vertex.
+Its depths are unequal for $n\ge3$, so strict convexity of $2^{-x}$
+gives $2^{-\sum_i d_i/n}<1/n$. Hence $\sum_i p_i d_i>\log_2 n$.
+\end{proof}

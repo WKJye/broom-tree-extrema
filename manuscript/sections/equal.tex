@@ -1,0 +1,88 @@
+\section{Uniqueness and head size for equal weights}\label{sec:equal}
+
+Schubr proved uniqueness, the half-head bound and monotonicity in the
+number of leaves for the equal-weight problem \cite[Thm.~1.1]{schubr2026}.
+We derive these properties here from Theorem~\ref{thm:global} and the
+adjacent-head comparison used below for the initial phase.
+Common scaling lets us take $w_i=1$. The
+broom formula in \cite[Eq.~(12)]{manojlovic2025} gives, with
+$c=\log 2$ and $g(x)=h(x)-h(x-1)$,
+\begin{equation}\label{eq:equal-scores}
+ R(n,k):=cJ_k=\frac{kc+n\log n-k\log k}{D_{n,k}},\qquad
+ D_{n,k}=\frac{(n+k)(n-k+1)}2.
+\end{equation}
+
+\begin{theorem}\label{thm:equal}
+For each $n\ge2$, there is exactly one unordered unlabelled minimizer
+of $J$ with $n$ equally weighted leaves. Its head size $k_n$ satisfies
+$k_n\ge\lceil n/2\rceil$ and $k_{n+1}\ge k_n$. With
+$T_k=(g(k+1)-c)/k$, the optimal size is the first $k$ in
+$2,\ldots,n-1$ with $R(n,k)>T_k$, or $n$ if this set is empty.
+\end{theorem}
+
+\begin{proof}
+Increasing $k$ by one subtracts $kT_k$ from the numerator of
+\eqref{eq:equal-scores} and $k$ from its denominator. Hence, for $k<n$,
+\begin{equation}\label{eq:equal-diff}
+ R(n,k+1)-R(n,k)=\frac{k}{D_{n,k}-k}\,[R(n,k)-T_k].
+\end{equation}
+The extension of $T_k$ to real $x\ge2$ has derivative
+$(c-\log(x+1))/x^2<0$. Once $R(n,k+1)\ge R(n,k)$, we have
+$R(n,k+1)\ge R(n,k)\ge T_k>T_{k+1}$, and every subsequent step is a
+strict increase. Moreover, an adjacent tie would imply, on clearing
+denominators and exponentiating with $Q=(n+k)(n-k+1)$,
+\begin{equation}\label{eq:integer-tie}
+ (k+1)^{(k+1)Q}=k^{kQ-2k^2}2^{Q+2k^2}n^{2kn}.
+\end{equation}
+Here $Q>2k$ as $k<n$. A prime factor of $k$ divides the right side and
+cannot divide the left side. The scores therefore decrease strictly to a
+unique minimum and increase strictly thereafter, allowing either segment
+to be empty. This gives the stated threshold rule and, by
+Theorem~\ref{thm:global}, uniqueness of the tree shape.
+
+For fixed $k$, $R(n,k)$ decreases strictly with $n\ge k$. Indeed, it is
+the weighted mean of the head contribution $c$ with weight $k$, and of
+$g(j)/j$ with weights $j=k+1,\ldots,n$. The new contribution is smaller
+than every earlier one since $g(2)/2=c$ and
+$(g(x)/x)'=-\log(x-1)/x^2<0$ for $x>2$. Thus each earlier index
+$j<k_n$ still satisfies $R(n+1,j)<T_j$, proving $k_{n+1}\ge k_n$.
+
+For the half bound it suffices to show $R(2k+1,k)<T_k$, since $n>2k$
+implies $R(n,k)\le R(2k+1,k)$. When $k\ge32$ we have
+\[
+ R(2k+1,k)< R(2k,k)=\frac{2(\log k+3c)}{3(k+1)},\qquad
+ T_k\ge \frac{1+\log k-c}{k}.
+\]
+The second inequality follows by integrating $h'(k+u)$ over
+$0\le u\le1$. The right-hand bound for $T_k$ exceeds the displayed
+value of $R(2k,k)$ since
+\[
+ (k+3)\log k+3(k+1)-(9k+3)c
+ \ \ge\ k(3-4c)+3+12c>0.
+\]
+Here $\log k\ge5c$ and $c<3/4$. For $2\le k\le31$, the required
+strict inequality is the integer comparison obtained by replacing the
+equality in \eqref{eq:integer-tie} by $>$ and taking $n=2k+1$.
+The following complete finite check uses integer arithmetic; powers
+are exact.
+\begin{verbatim}
+for k in range(2, 32):
+    n = 2*k + 1
+    Q = (n+k)*(n-k+1)
+    assert (k+1)**((k+1)*Q) > (
+        k**(k*Q-2*k*k) * 2**(Q+2*k*k) * n**(2*k*n))
+\end{verbatim}
+By \eqref{eq:equal-diff}, every $k<n/2$ has a better successor. The
+single candidate for $n=2$ satisfies each assertion as well.
+\end{proof}
+
+Manojlovi\'c et al.\ proved the equal-weight asymptotics within the
+broom family \cite[Prop.~6, $p=1$]{manojlovic2025}. Theorem~\ref{thm:global}
+identifies the tree class to which those asymptotics apply. In particular,
+\[
+ 1-\frac{k_n}{n}\sim\sqrt{\frac{2}{\log_2 n}},\qquad
+ \min_{T:\,|L(T)|=n}J(T)\sim\frac{\log_2 n}{n}
+ \qquad(n\to\infty)
+\]
+for equal weights, where $L(T)$ is the leaf set. Schubr gives the next
+terms of both expansions in this case \cite[Thm.~6.1]{schubr2026}.

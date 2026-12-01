@@ -1,0 +1,246 @@
+\section{A single heavy leaf}\label{sec:phase}
+Give one leaf weight $W\ge1$ and each of the other $m=n-1$ leaves weight
+one. Write $s=k-1$ for the number of ordinary leaves in a head of size $k$.
+Theorem~\ref{thm:global} places the heavy leaf in the head when $W>1$.
+At $W=1$ the choice of a designated leaf is immaterial. Set $c=\log 2$, $a(x)=1-c/\log(1+x)$ and
+\[
+ H(x,W)=(W+x)\log(W+x)-W\log W,\qquad F(x,W)=a(x)H(x,W).
+\]
+For $1\le s\le m$, summing the contributions along the handle gives the scaled score
+\begin{equation}\label{eq:single-score}
+ R_s=cJ=\frac{P_s}{B_s},\qquad P_s=H(m,W)-F(s,W),\qquad
+ B_s=(m-s+1)\bigl(W+(m+s)/2\bigr).
+\end{equation}
+Indeed the binary vertices contribute $H(m,W)-H(s,W)$ to $P_s$ and the
+head contributes $(1-a(s))H(s,W)$. Let $K_n(W)$ be the set of
+minimizing physical head sizes $s+1$.
+
+\subsection{Strict one-way crossing}
+\begin{theorem}\label{thm:crossing}
+If $1\le t<s\le m$ and $R_t(W)\le R_s(W)$ at some $W\ge1$, then
+$R_t(V)<R_s(V)$ for every $V>W$. In particular,
+$\min K_n(W)\ge\max K_n(V)$ whenever $1\le W<V$.
+At a transition in $(1,\infty)$, the largest tied head wins alone
+immediately to the left and the smallest wins alone immediately to the right.
+\end{theorem}
+
+\begin{proof}
+Keep $t$ fixed and allow the longer index $x$ to be real. With $W$ suppressed,
+put $Q(x)=F(x)-F(t)$, $d_x=W+(x+t-1)/2$ and $q(x)=Q_W(x)/Q(x)$.
+Since $B_t-B_s=(s-t)d_s$, the longer head has $R_s\le R_t$ precisely when
+\[
+ M_{s,t}=\frac{Q(s)/P_t}{(B_t-B_s)/B_t}\ge1 .
+\]
+We prove that $M_{s,t}$ decreases strictly with $W$.
+
+First, $F$ increases and is strictly convex on $[1,\infty)$.
+Here $a\ge0$, $a'>0$, $a''<0$, and
+\[
+ 2a'+xa''=\frac{c((x+2)\log(1+x)-2x)}
+                  {(1+x)^2\log^3(1+x)}>0 .
+\]
+The last sign follows by differentiating
+$\log(1+x)-2x/(2+x)$. Since $H\le xH_x$ and $H_{xx}>0$,
+$F_{xx}\ge aH_{xx}+(2a'+xa'')H_x>0$. Next, the function
+\[
+ L(x)=\frac{H(x,W)}{H_W(x,W)}
+   =W+x+\log W\,\frac{x}{\log(1+x/W)}
+\]
+increases and is concave in $x$. Indeed its last quotient is
+$\int_0^1 W^{1-v}(W+x)^v\,dv$, whose logarithmic derivative is
+at most $1/(W+x)$. Thus $L'/L\le1/(W+x)$. Since $F_W=F/L$,
+\[
+ L(x)q(x)=1-\frac{F(t)}{L(t)}
+               \frac{L(x)-L(t)}{F(x)-F(t)} .
+\]
+The secant slopes of $L$ from $t$ decrease weakly and the positive secant
+slopes of $F$ increase. Consequently $Lq$ increases weakly and is at most
+one. For $x>t$, $Q$ and $Q_W$ are positive. To see this, use
+\[
+ Q=(a(x)-a(t))\int_0^t[1+\log(W+u)]\,du
+              +a(x)\int_t^x[1+\log(W+u)]\,du .
+\]
+It follows that
+\begin{equation}\label{eq:q-slope}
+ -q'(x)\le \frac{q(x)}{W+x},\qquad 0<q(x)\le \frac1{L(x)}\le\frac1{W+x},
+\end{equation}
+where a prime denotes differentiation in $x$.
+
+We claim $2d_x^2 q(x)<W+x$ for $x\ge t+1$. Put $y=W+x$, $d=d_x$ and
+$U=yQ-2d^2Q_W$. The integral for $Q$ gives $-Q_{WW}\ge Q_W/y$. Hence
+\[
+ U_W\ge Q-yQ_W+2(y-d)^2Q_W/y\ge0
+\]
+by \eqref{eq:q-slope}. At $W=1$ write $b=1+t\ge2$ and
+$v=(x-t)/b\ge1/b$. Then $y=b(1+v)$, $2d=b(2+v)-1$,
+$Q=y\log(y/2)-b\log(b/2)$ and $Q_W=\log(1+v)$.
+The inequality $U>0$ reduces to
+\[
+ 2(1+v)v\log(b/2)>
+ E\log(1+v),\qquad E=2-v^2-2(v+2)/b+1/b^2 .
+\]
+If $E<0$ the sign follows immediately. Otherwise
+$E\le2-4/b-2/b^2<2-4/b$, $\log(1+v)\le v$ and
+$\log(b/2)\ge1-2/b$, which proves the claim. In particular,
+\begin{equation}\label{eq:dxq}
+ \frac{d}{dx}(1/d_x-q(x))
+ \le -1/(2d_x^2)+q(x)/(W+x)<0\qquad(x\ge t+1).
+\end{equation}
+
+Finally $P_t=Q(m)+(1-a(m))H(m,W)$. Its logarithmic derivative is a
+weighted average of $q(m)$ and $1/L(m)$, and hence is at least $q(m)$.
+Since $d_m<W+(m+t)/2$, comparison of \eqref{eq:dxq} at $s,m$ gives
+\[
+ \frac1{d_s}-q(s)\ge \frac1{d_m}-q(m)>
+ \frac1{W+(m+t)/2}-\frac{(P_t)_W}{P_t}.
+\]
+This is exactly $\partial_W\log M_{s,t}<0$. Each pair therefore ties at
+most once and in the asserted direction. This orders the minimizers at two
+different weights. At a tie, every losing head remains strictly above the
+minimum on a neighborhood by continuity and finiteness; strict crossing
+orders the tied heads on either side.
+\end{proof}
+
+\subsection{The first and last switches}
+Let $C_n=R_1=H(m,W)/[m(W+n/2)]$ be the scaled caterpillar score. For
+$2\le s\le m$, introduce its challenger
+\begin{equation}\label{eq:challenger}
+ T_s=\frac{F(s,W)}{(s-1)(W+s/2)},\qquad
+ R_s<C_n\quad\Longleftrightarrow\quad T_s>C_n .
+\end{equation}
+Equality also corresponds to equality. This follows by subtracting
+$(s-1)(W+s/2)=B_1-B_s$ from the caterpillar denominator.
+
+\begin{lemma}\label{lem:challenger}
+For fixed $W$, $C_n$ strictly decreases with integer $n\ge2$. For $s>t\ge2$,
+$T_s/T_t$ strictly increases with $W\ge1$. For fixed $n$, the caterpillar
+strictly beats every other head at all sufficiently large weights.
+\end{lemma}
+\begin{proof}
+$C_n$ is the average of $g(W+j)/(W+j)$ with weights $W+j$ for
+$1\le j\le m$, where $g(y)=y\log y-(y-1)\log(y-1)$.
+The derivative of $g(y)/y$ equals $-\log(y-1)/y^2$, strictly negative
+for $y>2$. Appending the next term lowers the average. Specializing
+\eqref{eq:dxq} to a base index of one, $q(x)=H_W(x,W)/H(x,W)=:\lambda_x$.
+Thus $f(x)=1/(W+x/2)-\lambda_x$ strictly decreases for $x\ge2$.
+Now $\partial_W\log(T_s/T_t)=f(t)-f(s)>0$. For each fixed $x$,
+$H(x,W)\sim x(1+\log W)$ as $W\to\infty$. It follows that
+$T_s/C_n\to a(s)s/(s-1)<1$, because $1+s<2^s$ for $s\ge2$.
+\end{proof}
+
+\begin{lemma}\label{lem:adjacent}
+At fixed $W$, any two minimizing heads larger than two are adjacent.
+If $T_2>T_3$, then $T_2>T_s$ for every available $s\ge3$.
+\end{lemma}
+\begin{proof}
+Set $U(x)=H(x,W)/\log(1+x)$. Integration of $H_W$ gives
+\[
+ U(x)=1+x+\int_1^W\int_0^1
+          \frac{(1+x)^z}{(1+x)^z+u-1}\,dz\,du .
+\]
+For $u\ge1$ and $0\le z\le1$, the first three derivatives of each of
+$y/(y+u-1)$ and $(1+x)^z$ have signs $\ge0,\le0,\ge0$. The chain rule
+gives the same third-derivative sign for the composition. Differentiation
+under these compact integrals yields $U'''\ge0$, whence
+$F'''=-(W+x)^{-2}-cU'''<0$. For a real number $r$, set
+$Z_s=F(s,W)+rB_s$. Its increments
+\[
+ e_s=Z_{s+1}-Z_s=F(s+1,W)-F(s,W)-r(W+s)
+\]
+are strictly concave in $s$ since $F''$ strictly decreases.
+With $r=\min R_s$, the maximizing indices of $Z_s$ are precisely the
+minimizing indices of $R_s$. If $p\ge2$ maximizes $Z$ and $p+2\le m$,
+then $e_{p-1}\ge0$, $e_p\le0$, and $e_{p+1}<2e_p-e_{p-1}\le0$.
+All later increments are strictly negative. This proves adjacency. For
+the second assertion choose $r=T_2$. Since
+$Z_s-Z_1=(B_1-B_s)(T_s-r)$, we have $e_1=0$, $e_2<0$ and again
+all later increments are strictly negative.
+\end{proof}
+
+\begin{theorem}[The 25-leaf boundary]\label{thm:jump}
+For $2\le n\le4$ the two-leaf head is the unique minimizer for all $W\ge1$.
+For $5\le n\le24$ the optimal head moves from its unique initial size
+to two in steps of one. For every $n\ge25$ there is exactly one
+nonadjacent switch, at the last transition into the two-leaf head.
+The three-leaf head never attains the minimum for these $n$.
+For $n\ge5$ the last threshold increases strictly with $n$. Each of its
+noncaterpillar co-minimizers has head size at most that of every
+noncaterpillar co-minimizer at the last threshold for $n+1$.
+\end{theorem}
+\begin{proof}
+Four comparisons at two rational weights suffice:
+\begin{align*}
+ T_3(45/2)&<T_2(45/2)<C_{24}(45/2),\\
+ T_2(23)&<T_3(23),\qquad C_{25}(23)<T_3(23).
+\end{align*}
+For a direct rational verification, reduce each logarithm argument to
+$2^d y$ with $1\le y\le2$ and expand
+$\log y=2\sum_{i=0}^{23}z^{2i+1}/(2i+1)+e$,
+where $z=(y-1)/(y+1)$ and $0\le e\le 2z^{49}/[49(1-z^2)]$.
+Use this bound also for $\log2$. Substitution in the displayed
+differences (larger minus smaller in reading order) gives respective
+lower bounds $19,63,20,764$ in units of $10^{-6}$.
+
+By Lemma~\ref{lem:challenger}, $T_2(1)>T_3(1)$, hence $T_2(1)$ exceeds
+all larger challengers. At the initial weight
+\[
+ C_5(1)=5\log5/14<T_2(1)=3\log(3/2)/2<C_4(1)=4\log4/9 .
+\]
+The inequalities reduce to $5^5<(3/2)^{21}$ and $(3/2)^{27}<4^8$.
+The monotonicity of $C_n$ in $n$ and strict crossing now settle $n\le4$,
+including the one-candidate case. For $n\ge5$, the caterpillar starts
+above the minimum and eventually wins alone. Finiteness, continuity and
+strict crossing therefore give a unique last transition $W_{\rm last}>1$.
+There $C_n=\max_{2\le s\le m}T_s$, with equality exactly for the
+noncaterpillar co-minimizers.
+
+For $5\le n\le24$, at $W=45/2$ the caterpillar beats all challengers,
+so $W_{\rm last}<45/2$. At the last transition $T_3<T_2$, and only $s=2$
+can tie the caterpillar. Every earlier transition ends at a head larger
+than two, hence is adjacent by Lemma~\ref{lem:adjacent}.
+For $n\ge25$ the challenger $T_3$ beats $C_n$ at $W=23$.
+Thus $W_{\rm last}>23$ and $T_3>T_2$ there. No three-leaf head can be
+optimal at that point. Strict crossing also excludes it at every earlier
+weight, by comparison to a last co-minimizer of size at least four.
+Only the caterpillar wins later.
+
+Finally at $W_{\rm last}(n)$ any maximizing challenger strictly beats
+$C_{n+1}$, hence $W_{\rm last}(n+1)>W_{\rm last}(n)$.
+The old challengers persist and the new challenger has the largest index.
+Lemma~\ref{lem:challenger} makes every smaller index strictly inferior
+to each previous maximizer at the new last transition.
+\end{proof}
+
+\begin{proposition}[Exact thresholds]\label{prop:exact-thresholds}
+For $n\ge5$ let $s_0+1$ be the unique equal-weight optimal head size.
+Write $D_{s,t}=P_s B_t-P_t B_s$. The first weight admitting another
+minimizer and the last weight at which the caterpillar is not the unique
+minimizer are respectively
+\begin{align*}
+ W_{\rm first}&=\min\{W>1: D_{s,s_0}(W)=0\text{ for some }s\ne s_0\},\\
+ W_{\rm last}&=\max\{W>1: D_{s,1}(W)=0\text{ for some }s\ge2\}.
+\end{align*}
+All indices range over $1,\ldots,m$. At the first threshold all roots
+against $s_0$ present there are exactly its co-minimizers. The corresponding
+statement holds for the caterpillar at the last threshold.
+\end{proposition}
+\begin{proof}
+The initial winner is unique, and differs from the eventual sole winner.
+Continuity and strict crossing show that the least equality involving the
+initial winner is exactly its first loss of uniqueness. The greatest
+equality involving the caterpillar is its last tie, by the same argument
+from the other end. Strict crossing ensures there are finitely many roots.
+
+More explicitly put $E_x=H(x,W)/x$ and
+\begin{equation}\label{eq:terminal-condition}
+ G_s=(1-1/s)\frac{W+s/2}{W+n/2}\frac{E_m}{E_s}.
+ \qquad C_n\le R_s\ \Longleftrightarrow\ G_s\ge a(s).
+\end{equation}
+The comparison follows from \eqref{eq:challenger}.
+The derivative of $\log G_s$ is
+$f(s)-f(m)+1/(W+m/2)-1/(W+n/2)>0$, with $f$ from
+Lemma~\ref{lem:challenger}. As $W\to\infty$, $G_s\to1-1/s>a(s)$.
+Set $w_s=1$ if $G_s(1)\ge a(s)$, and otherwise take the unique root
+$G_s(w_s)=a(s)$. Then $W_{\rm last}=\max_{2\le s\le m}w_s$.
+All $s$ attaining the maximum give the noncaterpillar ties.
+\end{proof}

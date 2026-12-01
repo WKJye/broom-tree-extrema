@@ -1,0 +1,61 @@
+\section{Computing the minimizers and certifying the diagram}
+The sorted-head formula~\eqref{eq:broom-scan} gives all minimizing
+heads in one pass after sorting. For rational input, multiply the weights
+by a common denominator and cancel their common factor. The resulting
+integers define the same scores. The supplied solver bounds each necessary
+logarithm between rational numbers, propagates bounds through the suffix
+formula, and returns an interval for the minimum together with every head
+whose interval can still contain it. A strict gap certifies a unique head
+once the intervals are sufficiently narrow. At exact ties, the mathematical
+characterization by the entire argmin still applies. The real-arithmetic
+operation count does not specify a uniform bit cost for deciding equality
+of expressions involving logarithms.
+
+For the single-heavy problem, Proposition~\ref{prop:exact-thresholds}
+reduces computation of the last threshold to monotone scalar equations.
+A useful common upper bound for the search is $3n(1+\log n)$. Indeed, for
+$W$ at least this large, set $\delta=(n-s)/(2W+n)$. The inequality
+$E_m/E_s\ge1$ in~\eqref{eq:terminal-condition} makes it sufficient that
+\[
+  \log(s+1)/s+(1-1/s)\delta\log(s+1)<\log 2.
+\]
+We have $\delta\log(s+1)<1/6$. For $s\ge3$, the first summand is at most
+$\log(4)/3$, since $\log(1+s)/s$ decreases. For $s=2$, the sum is less
+than $\log(3)/2+1/12<\log 2$, as $\log(4/3)>1/4$. This proves strict
+victory for the caterpillar throughout the stated tail.
+
+\subsection{A rational certificate for each switch}
+For fixed $n$, the certificate generator first finds a dyadic value $K$
+above which head two wins. One direct tail test uses $L=1+\log W$,
+$P_s\ge(m-a(s)s)L$ and $P_1\le m(L+m/K)$ for $W\ge K$. These follow
+by integrating $1+\log(W+u)$, splitting the integral at $s$ for the
+lower bound. Using $B_1\ge mW$ and
+$B_s/W\le (m-s+1)(1+(m+s)/(2K))$ then gives a sufficient rational-interval
+test at $K$.
+
+On $[1,K]$ the program recursively subdivides intervals. To eliminate
+head $s+1$ against head $t+1$, it lower-bounds
+$P_s B_t-P_t B_s$ throughout the interval. Its endpoint values and
+an enclosure of its derivative suffice by the mean value theorem on
+each half. Here $P_s$ is increasing and concave, so endpoint evaluations
+also enclose $P_s$ and $P_s'$ on the whole interval.
+If two curves remain and their difference has opposite strict endpoint
+signs and a derivative of fixed strict sign, bisection returns rational
+endpoints enclosing their unique crossing. Every other head has already
+been excluded on the enclosing interval. Integer interval arithmetic
+uses the series for $\log y$ in the proof of Theorem~\ref{thm:jump},
+after power-of-two range reduction. Thus a proposed search order can
+affect the running time, while each elimination requires its own strict
+inequality.
+
+\input{sections/phase-table}
+
+The complete certificates cover $2\le n\le128$ and every real $W\ge1$.
+The 3,424 rational brackets each have width at most $10^{-10}$ and
+each contains exactly one switch with precisely the two reported winners.
+For $n=1000$ and $10000$ only the first and last switches were certified.
+These endpoint computations do not enumerate intermediate winners.
+As a separate check on the structural reduction, direct recursion on
+all unordered labelled trees for four specified weight vectors with
+four through seven leaves yielded 42,222 trees in total. The accompanying
+program also checks 240 instances of the strict two-level inequality.
